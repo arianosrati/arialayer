@@ -1,0 +1,42 @@
+name: Verify the production portfolio
+on:
+  push:
+    branches: [verify-portfolio-production]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check the published Cloudflare routes
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          const origin = "https://arialayer.ir";
+          const summary = [];
+          async function read(path, options = {}) {
+            const response = await fetch(origin + path, {signal: AbortSignal.timeout(18000), ...options});
+            console.log(path, response.status);
+            summary.push(path + " " + response.status);
+            return response;
+          }
+          for (const [path, marker] of [["/", "data-aria-projects"], ["/en/", "data-aria-projects"], ["/admin", 'id="login"']]) {
+            const response = await read(path);
+            assert.equal(response.status, 200);
+            assert.ok((await response.text()).includes(marker), "Expected deployed markup at " + path);
+          }
+          const projects = await read("/api/projects");
+          assert.equal(projects.status, 200);
+          assert.ok(Array.isArray(await projects.json()));
+          const portrait = await read("/api/portrait", {method:"HEAD"});
+          assert.ok([200, 204].includes(portrait.status));
+          const privateList = await read("/api/admin/projects");
+          assert.equal(privateList.status, 401);
+          const denied = await read("/api/admin/projects", {headers: {Authorization:"Bearer deployment-check-invalid"}});
+          assert.ok([401, 503].includes(denied.status));
+          const configuration = denied.status === 503 ? "Admin credential configuration pending" : "Admin guard rejected the invalid credential";
+          console.log(configuration);
+          const {appendFileSync} = await import("node:fs");
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join("\n\n") + "\n\n" + configuration);
+          JS
