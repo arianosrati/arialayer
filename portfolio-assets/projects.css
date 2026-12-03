@@ -1,0 +1,36 @@
+.projects [hidden] { display: none !important; }
+.portfolio-projects {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+}
+.portfolio-card {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #343939;
+  border-radius: 16px;
+  background: #171b1b;
+  overflow-wrap: anywhere;
+}
+.portfolio-card img {
+  display: block;
+  max-width: 100%;
+  max-height: 24rem;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.portfolio-card h3 { margin: 0 0 .65rem; }
+.portfolio-description { white-space: pre-line; }
+.portfolio-card a {
+  display: inline-block;
+  margin-inline-end: 1rem;
+  margin-top: .75rem;
+  color: #a7ddda;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media print {
+  .portfolio-card { break-inside: avoid; background: white; }
+}
