@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت نمونه‌کار | آریا لِیِر</title><link rel="stylesheet" href="/portfolio-assets/panel.css">
+<header><strong lang="en" dir="ltr">AriaLayer <small>/ Studio</small></strong><button hidden id="logout">خروج</button></header>
+<main><h1>مدیریت نمونه‌کار</h1><p role="status" id="status"></p>
+<form id="login"><h2>ورود مدیر</h2><label>کلید مدیریت<input type="password" name="token" autocomplete="current-password" required dir="ltr"></label><button>ورود به پنل</button></form>
+<div id="workspace" hidden><div class="columns"><section><div class="heading"><h2>پروژه‌ها</h2><button id="new">پروژه جدید</button></div><div id="list"></div></section>
+<section><h2>عکس معرفی</h2><img id="preview" alt="عکس کنونی معرفی" hidden><form id="portrait"><label>تصویر جدید · حداکثر ۵ مگابایت<input type="file" name="image" accept="image/jpeg,image/png,image/webp" required></label><button>ذخیره عکس</button></form></section></div>
+<section id="editor" hidden><h2 id="editorTitle">پروژه جدید</h2><form id="project">
+<label>عنوان فارسی<input name="title_fa" maxlength="160" required></label>
+<label>شرح مسئله، راه‌حل و آموخته‌ها<textarea name="body_fa" maxlength="12000" required></textarea></label>
+<details><summary>نسخه انگلیسی</summary><label>عنوان انگلیسی<input name="title_en" maxlength="160" dir="ltr"></label><label>شرح انگلیسی<textarea name="body_en" maxlength="12000" dir="ltr"></textarea></label></details>
+<label>فناوری‌ها<input name="stack" maxlength="300" placeholder="Python, FastAPI" dir="auto"></label>
+<label>لینک مخزن<input name="repo" type="url" maxlength="1500" placeholder="https://github.com/…" dir="ltr"></label>
+<label>تصویر پروژه · تا ۵ مگابایت<input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></label>
+<label>فایل پروژه · ZIP تا ۱۰ مگابایت<input type="file" name="archive" accept=".zip"></label>
+<p id="attachments"></p><label><input type="checkbox" name="published"> انتشار در سایت</label><div><button>ذخیره پروژه</button> <button type="button" class="secondary" id="cancel">بستن</button></div></form></section></div></main>
+<script src="/portfolio-assets/admin.js" defer integrity="sha384-HZHhn34W2gsmKQJEiJVHNADQDPBXRPAoKXDenCejNVtnpKjqoOdY6KD4CcARJkyW"></script></html>
