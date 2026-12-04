@@ -58,6 +58,9 @@ try{
   await ev('document.querySelector(".row-action").click()');assert(await ev('!document.querySelector("#editor").hidden && document.activeElement.name==="title_fa" && document.activeElement.value==="کتابخانهٔ شخصی"'));
   await ev('document.querySelector("#cancel").click();document.querySelector("#new").click()');assert(await ev('document.querySelector("#project").elements.title_fa.value===""'));
   await size(320,740,true);assert(await ev("document.documentElement.scrollWidth<=innerWidth"));
+  await ev('const cover=document.querySelector("[name=cover]");const transfer=new DataTransfer();transfer.items.add(new File(["test"],"sample.png",{type:"image/png"}));cover.files=transfer.files;cover.dispatchEvent(new Event("change",{bubbles:true}));');
+  assert.equal(await ev('document.querySelector("[name=cover]").parentElement.querySelector(".file-name").textContent'),"sample.png");
+  await ev('document.querySelector("#project").reset()');assert.equal(await ev('document.querySelector("[name=cover]").parentElement.querySelector(".file-name").textContent'),"فایلی انتخاب نشده");
   await ev('const form=document.querySelector("#project");form.elements.title_fa.value="تست";form.elements.body_fa.value="شرح پروژه";form.requestSubmit()');await until('document.querySelector("#editor").hidden && document.querySelector("#status").textContent.includes("ذخیره")');assert.equal(writes,1);
   await ev('document.querySelector("#logout").click()');assert(await ev('document.querySelector("#workspace").hidden && !document.querySelector("#access").hidden && !document.querySelector("#list").children.length'));
   outage=true;await call("Page.navigate",{url:origin+"/admin/?offline-check"});await until('Boolean(document.querySelector(".offline-content"))');
@@ -70,5 +73,17 @@ try{
   await ev('document.querySelector("#installGuide form button").click()');assert.equal(await ev('document.querySelector("#installGuide").open'),false);
   await ev('window.promptCalls=0;const deferred=new Event("beforeinstallprompt",{cancelable:true});deferred.prompt=async()=>{window.promptCalls++};deferred.userChoice=Promise.resolve({outcome:"dismissed"});window.dispatchEvent(deferred);document.querySelector("#install").click()');assert.equal(await ev('window.promptCalls'),1);
   await ev('window.dispatchEvent(new Event("appinstalled"))');assert(await ev('document.querySelector("#install").hidden'));
+  const liveOrigin=process.env.ARIA_LIVE_ORIGIN;
+  if(liveOrigin){
+    await size(1366,850,false);await call("Page.navigate",{url:liveOrigin+"/admin/"});
+    await until('location.origin==='+JSON.stringify(liveOrigin)+' && '+visible);
+    await until('Boolean(navigator.serviceWorker.controller)');
+    const realManifest=await call("Page.getAppManifest");assert.deepEqual(realManifest.errors,[]);
+    const declared=JSON.parse(realManifest.data);assert.equal(declared.scope,"/admin/");assert.equal(declared.display,"standalone");
+    const realInstall=await call("Page.getInstallabilityErrors");assert.deepEqual(realInstall.installabilityErrors,[]);
+    assert.equal(await ev('navigator.serviceWorker.getRegistration("/").then(Boolean)'),false);
+    assert(await ev('document.fonts.ready.then(()=>document.fonts.check("16px Vazirmatn"))'));
+    console.log("Published domain confirmed in Chromium: installability, manifest, panel scope, font and service worker.");
+  }
   assert.deepEqual(failures,[]);console.log("PASS: PWA install, offline/retry, scoped cache, mobile and desktop, legacy links, login, create/edit, save and logout.");
 }finally{if(ws?.readyState===WebSocket.OPEN){try{await call("Browser.close",{},null);}catch{}ws.close();}if(browser.exitCode===null){await Promise.race([once(browser,"exit"),delay(1500)]);if(browser.exitCode===null)browser.kill();}server.closeAllConnections();server.close();}
