@@ -1,20 +1,41 @@
 const el = id => document.getElementById(id);
 let token = "", editing = null, creationKey = null;
+let session = new AbortController();
 const message = text => { el("status").textContent = text; };
+function reportError(error) {
+  if (error.name !== "AbortError") message(error.message);
+}
+for (const input of document.querySelectorAll('.file-picker input[type="file"]')) {
+  const label = input.parentElement.querySelector(".file-name");
+  const emptyLabel = label.textContent;
+  input.addEventListener("change", () => { label.textContent = input.files[0]?.name || emptyLabel; });
+  input.form.addEventListener("reset", () => { label.textContent = emptyLabel; });
+}
 function exitPanel() {
-  token = ""; editing = null;
+  session.abort();
+  token = ""; editing = null; creationKey = null;
   el("list").replaceChildren();
+  el("projectSummary").textContent = "";
   el("project").reset(); el("portrait").reset(); el("login").reset();
   for (const id of ["workspace","editor","logout"]) el(id).hidden = true;
-  el("login").hidden = false;
+  el("access").hidden = false;
+  el("token").focus();
 }
 async function request(path, method = "GET", data, creationKey) {
   const headers = {Authorization: "Bearer " + token};
   if (creationKey) headers["Idempotency-Key"] = creationKey;
-  const r = await fetch(path, {method, body: data, headers, cache: "no-store"});
-  if (r.status === 401) exitPanel();
+  const signal = session.signal;
+  let r;
+  try {
+    r = await fetch(path, {method, body: data, headers, cache: "no-store", signal});
+  } catch (error) {
+    if (signal.aborted) throw error;
+    throw Error("ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.");
+  }
   if (!r.ok) {
     const info = await r.json().catch(() => ({}));
+    if (signal.aborted) throw new DOMException("Session ended", "AbortError");
+    if (r.status === 401) exitPanel();
     throw Error(typeof info.detail === "string" ? info.detail : "درخواست انجام نشد. ورودی‌ها و اتصال را بررسی کنید.");
   }
   return r.status === 204 ? null : r.json();
@@ -22,9 +43,10 @@ async function request(path, method = "GET", data, creationKey) {
 function handle(form, action) {
   form.onsubmit = async event => {
     event.preventDefault();
-    const button = form.querySelector("button");
+    const button = form.querySelector('button[type="submit"]');
+    if (button.disabled) return;
     button.disabled = true;
-    try { await action(new FormData(form)); } catch (e) { message(e.message); }
+    try { await action(new FormData(form)); } catch (e) { reportError(e); }
     finally {button.disabled = false;}
   };
 }
@@ -34,32 +56,58 @@ function edit(p) {
   for (const name of ["title_fa","title_en","body_fa","body_en","stack","repo"])
     form.elements[name].value = p?.[name] || "";
   form.elements.published.checked = Boolean(p?.published);
-  el("editorTitle").textContent = p ? "ویرایش پروژه" : "پروژه جدید";
+  form.querySelector("details").open = Boolean(p?.title_en || p?.body_en);
+  el("editorTitle").textContent = p ? "ویرایش پروژه" : "پروژهٔ جدید";
   el("attachments").textContent = [p?.cover && "تصویر ذخیره شده است.",p?.archive && "فایل ZIP ذخیره شده است."].filter(Boolean).join(" ");
   el("editor").hidden = false; form.elements.title_fa.focus();
 }
 async function populate() {
   const items = await request("/api/admin/projects");
-  const list = el("list"); list.replaceChildren();
-  if (!items.length) list.textContent = "هنوز پروژه‌ای ثبت نکرده‌اید.";
+  if (!token) return;
+  const list = el("list");
+  list.replaceChildren();
+  const live = items.filter(item => item.published).length;
+  const digits = new Intl.NumberFormat("fa");
+  el("projectSummary").textContent = items.length
+    ? digits.format(live) + " منتشرشده · " + digits.format(items.length - live) + " پیش‌نویس" : "";
+  if (!items.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "هنوز پروژه‌ای ثبت نکرده‌ای.";
+    list.append(empty);
+  }
   for (const p of items) {
     const row = document.createElement("div"); row.className = "row";
-    const name = document.createElement("span");
-    name.textContent = p.title_fa + " · " + (p.published ? "منتشرشده" : "پیش‌نویس");
-    const editButton = document.createElement("button"); editButton.textContent = "ویرایش"; editButton.onclick = () => edit(p);
-    const del = document.createElement("button"); del.className="secondary"; del.textContent="حذف";
+    const info = document.createElement("div"); info.className = "row-info";
+    const name = document.createElement("span"); name.className = "row-title"; name.dir = "auto";
+    name.textContent = p.title_fa;
+    const publication = document.createElement("span");
+    publication.className = p.published ? "publication live" : "publication";
+    publication.textContent = p.published ? "منتشرشده" : "پیش‌نویس";
+    info.append(name, publication);
+    const actions = document.createElement("div"); actions.className = "row-actions";
+    const editButton = document.createElement("button");
+    editButton.type = "button"; editButton.className = "row-action"; editButton.textContent = "ویرایش";
+    editButton.setAttribute("aria-label", "ویرایش " + p.title_fa);
+    editButton.onclick = () => edit(p);
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "row-action remove"; del.textContent = "حذف";
+    del.setAttribute("aria-label", "حذف " + p.title_fa);
     del.onclick = async () => {
       if (!confirm("پروژه «" + p.title_fa + "» و فایل‌های آن حذف شوند؟")) return;
       try { await request("/api/admin/projects/"+p.id,"DELETE"); if(editing===p.id) el("editor").hidden=true; await populate(); message("پروژه حذف شد."); }
-      catch(e) {message(e.message);}
+      catch(e) {reportError(e);}
     };
-    row.append(name,editButton,del); list.append(row);
+    actions.append(editButton, del);
+    row.append(info, actions); list.append(row);
   }
 }
 function refreshPortrait() {
-  const image = el("preview"); image.onload = () => image.hidden=false;
-  image.onerror = () => {image.hidden=true;};
-  image.src="/api/portrait?t="+Date.now();
+  const url = "/api/portrait?t=" + Date.now();
+  for (const image of document.querySelectorAll("img[data-aria-portrait]")) {
+    image.removeAttribute("srcset");
+    image.src = url;
+  }
 }
 async function preparePhoto(data, name) {
   const file = data.get(name);
@@ -89,22 +137,29 @@ async function preparePhoto(data, name) {
   } finally { photo.close(); }
 }
 handle(el("login"),async data => {
-  token = data.get("token"); await populate(); el("login").reset(); el("login").hidden=true;
-  el("workspace").hidden=false; el("logout").hidden=false; message(""); refreshPortrait();
+  session.abort(); session = new AbortController();
+  token = data.get("token"); await populate();
+  el("login").reset(); el("access").hidden = true;
+  el("workspace").hidden = false; el("logout").hidden = false; message("");
+  el("workspaceTitle").focus();
 });
 handle(el("project"),async data => {
+  const signal = session.signal;
   for(const name of ["cover","archive"]) if (!data.get(name)?.name) data.delete(name);
   if (data.get("archive")?.size > 10 * 1024 * 1024) throw Error("حجم ZIP باید حداکثر ۱۰ مگابایت باشد.");
   const id = editing, key = creationKey;
   await preparePhoto(data, "cover");
+  if (signal.aborted) return;
   await request("/api/admin/projects"+(id===null?"":"/"+id),id===null?"POST":"PUT",data,key);
   el("editor").hidden=true; await populate(); message("پروژه ذخیره شد.");
 });
 handle(el("portrait"),async data => {
+  const signal = session.signal;
   await preparePhoto(data, "image");
+  if (signal.aborted) return;
   await request("/api/admin/portrait","PUT",data); refreshPortrait(); el("portrait").reset(); message("عکس معرفی ذخیره شد.");
 });
 el("new").onclick=()=>edit(null);
-el("cancel").onclick=()=>el("editor").hidden=true;
+el("cancel").onclick=()=>{el("editor").hidden=true; el("new").focus();};
 el("logout").onclick=()=>{exitPanel();message("");};
 
