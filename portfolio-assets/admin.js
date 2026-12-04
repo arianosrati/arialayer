@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id);
-let token = "", editing = null, creationKey = null;
+let editing = null, creationKey = null;
 let session = new AbortController();
-const message = text => { el("status").textContent = text; };
+const message = text => { el(el("workspace").hidden ? "loginStatus" : "status").textContent = text; };
 function reportError(error) {
   if (error.name !== "AbortError") message(error.message);
 }
@@ -11,23 +11,34 @@ for (const input of document.querySelectorAll('.file-picker input[type="file"]')
   input.addEventListener("change", () => { label.textContent = input.files[0]?.name || emptyLabel; });
   input.form.addEventListener("reset", () => { label.textContent = emptyLabel; });
 }
-function exitPanel() {
+function showPassword(show) {
+  el("password").type = show ? "text" : "password";
+  el("reveal").textContent = show ? "پنهان" : "نمایش";
+  el("reveal").setAttribute("aria-pressed", String(show));
+}
+el("reveal").onclick = () => showPassword(el("password").type === "password");
+
+function exitPanel(focus = true) {
   session.abort();
-  token = ""; editing = null; creationKey = null;
+  session = new AbortController();
+  editing = null; creationKey = null;
   el("list").replaceChildren();
-  el("projectSummary").textContent = "";
+  for (const id of ["totalCount","liveCount","draftCount"]) el(id).textContent = "۰";
+  for (const id of ["attachments","loginStatus","status"]) el(id).textContent = "";
+  el("preview").removeAttribute("src");
   el("project").reset(); el("portrait").reset(); el("login").reset();
+  showPassword(false);
   for (const id of ["workspace","editor","logout"]) el(id).hidden = true;
   el("access").hidden = false;
-  el("token").focus();
+  if (focus) el("mobile").focus();
 }
 async function request(path, method = "GET", data, creationKey) {
-  const headers = {Authorization: "Bearer " + token};
+  const headers = {};
   if (creationKey) headers["Idempotency-Key"] = creationKey;
   const signal = session.signal;
   let r;
   try {
-    r = await fetch(path, {method, body: data, headers, cache: "no-store", signal});
+    r = await fetch(path, {method, body: data, headers, credentials: "same-origin", cache: "no-store", signal});
   } catch (error) {
     if (signal.aborted) throw error;
     throw Error("ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.");
@@ -35,10 +46,12 @@ async function request(path, method = "GET", data, creationKey) {
   if (!r.ok) {
     const info = await r.json().catch(() => ({}));
     if (signal.aborted) throw new DOMException("Session ended", "AbortError");
-    if (r.status === 401) exitPanel();
+    if (r.status === 401 && path.startsWith("/api/admin/")) exitPanel();
     throw Error(typeof info.detail === "string" ? info.detail : "درخواست انجام نشد. ورودی‌ها و اتصال را بررسی کنید.");
   }
-  return r.status === 204 ? null : r.json();
+  const result = r.status === 204 ? null : await r.json();
+  if (signal.aborted) throw new DOMException("Session ended", "AbortError");
+  return result;
 }
 function handle(form, action) {
   form.onsubmit = async event => {
@@ -63,17 +76,17 @@ function edit(p) {
 }
 async function populate() {
   const items = await request("/api/admin/projects");
-  if (!token) return;
   const list = el("list");
   list.replaceChildren();
   const live = items.filter(item => item.published).length;
   const digits = new Intl.NumberFormat("fa");
-  el("projectSummary").textContent = items.length
-    ? digits.format(live) + " منتشرشده · " + digits.format(items.length - live) + " پیش‌نویس" : "";
+  el("totalCount").textContent = digits.format(items.length);
+  el("liveCount").textContent = digits.format(live);
+  el("draftCount").textContent = digits.format(items.length - live);
   if (!items.length) {
     const empty = document.createElement("p");
     empty.className = "empty";
-    empty.textContent = "هنوز پروژه‌ای ثبت نکرده‌ای.";
+    empty.textContent = "هنوز پروژه‌ای ثبت نشده است.";
     list.append(empty);
   }
   for (const p of items) {
@@ -103,11 +116,24 @@ async function populate() {
   }
 }
 function refreshPortrait() {
-  const url = "/api/portrait?t=" + Date.now();
-  for (const image of document.querySelectorAll("img[data-aria-portrait]")) {
-    image.removeAttribute("srcset");
-    image.src = url;
+  el("preview").src = "/api/portrait?t=" + Date.now();
+}
+el("preview").onerror = () => {
+  const preview = el("preview");
+  if (!el("workspace").hidden && preview.getAttribute("src")?.startsWith("/api/portrait")) preview.src = "/assets/aria-480.jpg";
+};
+function selectView(id, focus = true) {
+  for (const button of document.querySelectorAll("[data-view]")) {
+    const active = button.dataset.view === id;
+    el(button.dataset.view).hidden = !active;
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   }
+  if (id === "portraitPage" && !el("preview").hasAttribute("src")) refreshPortrait();
+  if (focus) el(id === "portraitPage" ? "portraitTitle" : "workspaceTitle").focus();
+}
+for (const button of document.querySelectorAll("[data-view]")) {
+  button.onclick = () => { message(""); selectView(button.dataset.view); };
 }
 async function preparePhoto(data, name) {
   const file = data.get(name);
@@ -136,12 +162,20 @@ async function preparePhoto(data, name) {
     data.set(name, jpeg, "photo.jpg");
   } finally { photo.close(); }
 }
+async function enterPanel(focus) {
+  await populate();
+  showPassword(false);
+  el("login").reset(); el("access").hidden = true;
+  el("loginStatus").textContent = "";
+  el("workspace").hidden = false; el("logout").hidden = false;
+  message(""); selectView("projectsPage", focus);
+}
 handle(el("login"),async data => {
   session.abort(); session = new AbortController();
-  token = data.get("token"); await populate();
-  el("login").reset(); el("access").hidden = true;
-  el("workspace").hidden = false; el("logout").hidden = false; message("");
-  el("workspaceTitle").focus();
+  message("");
+  await request("/api/auth/login", "POST", new URLSearchParams(data));
+  el("password").value = "";
+  await enterPanel(true);
 });
 handle(el("project"),async data => {
   const signal = session.signal;
@@ -161,5 +195,24 @@ handle(el("portrait"),async data => {
 });
 el("new").onclick=()=>edit(null);
 el("cancel").onclick=()=>{el("editor").hidden=true; el("new").focus();};
-el("logout").onclick=()=>{exitPanel();message("");};
+const tabs = typeof BroadcastChannel === "function" ? new BroadcastChannel("arialayer-admin") : null;
+if (tabs) tabs.onmessage = event => { if (event.data === "logout") exitPanel(false); };
+el("logout").onclick = async () => {
+  const button = el("logout");
+  button.disabled = true;
+  try {
+    await request("/api/auth/logout", "POST");
+    exitPanel(); tabs?.postMessage("logout");
+  } catch (error) { reportError(error); }
+  finally { button.disabled = false; }
+};
+async function restoreSession() {
+  try {
+    const state = await request("/api/auth/session");
+    if (state.authenticated) await enterPanel(false);
+    else if (!el("workspace").hidden) exitPanel(false);
+  } catch (error) { reportError(error); }
+}
+window.addEventListener("pageshow", event => { if (event.persisted) { exitPanel(false); restoreSession(); } });
+restoreSession();
 

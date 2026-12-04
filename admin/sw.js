@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "arialayer-panel-offline-";
-const CACHE = CACHE_PREFIX + "v1";
+const CACHE = CACHE_PREFIX + "v2";
 const OFFLINE_PAGE = "/admin/offline";
 const OFFLINE_ASSETS = [
   "/portfolio-assets/panel.css",
