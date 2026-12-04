@@ -5,6 +5,12 @@ const message = text => { el("status").textContent = text; };
 function reportError(error) {
   if (error.name !== "AbortError") message(error.message);
 }
+for (const input of document.querySelectorAll('.file-picker input[type="file"]')) {
+  const label = input.parentElement.querySelector(".file-name");
+  const emptyLabel = label.textContent;
+  input.addEventListener("change", () => { label.textContent = input.files[0]?.name || emptyLabel; });
+  input.form.addEventListener("reset", () => { label.textContent = emptyLabel; });
+}
 function exitPanel() {
   session.abort();
   token = ""; editing = null; creationKey = null;

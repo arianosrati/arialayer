@@ -85,8 +85,11 @@ input:not([type="checkbox"]), textarea {
 }
 input:focus, textarea:focus { border-color: var(--accent); }
 input::placeholder, textarea::placeholder { color: #97a2a2; }
-input[type="file"] { padding: 6px; line-height: 2; }
-input::file-selector-button { margin-inline-end: 8px; padding: 4px 10px; color: var(--text); background: #253030; border: 0; border-radius: 5px; font: inherit; cursor: pointer; }
+.file-picker { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; padding: 5px; background: #101212; border: 1px solid #546060; border-radius: 8px; }
+.file-picker input[type="file"] { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
+.file-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.file-action { flex: 0 0 auto; padding: 4px 10px; color: var(--text); background: #253030; border-radius: 5px; }
+.file-name { overflow: hidden; color: var(--muted); font-size: .82rem; text-overflow: ellipsis; white-space: nowrap; }
 textarea { min-height: 122px; resize: vertical; }
 
 .identity { width: 100%; max-width: 430px; justify-self: end; }
@@ -100,6 +103,7 @@ figcaption { display: flex; align-items: center; justify-content: space-between;
 .workspace { padding-block: clamp(32px, 5vw, 68px); }
 .workspace-heading { margin-block-end: 28px; }
 .workspace-heading h1 { font-size: clamp(2rem, 4vw, 3.6rem); }
+.workspace-heading h1:focus-visible { outline: none; border-inline-start: 2px solid var(--accent); padding-inline-start: .25em; }
 .workspace-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(255px, .85fr); gap: 22px; align-items: start; }
 .surface { min-width: 0; padding: clamp(20px, 2.5vw, 32px); background: linear-gradient(135deg, #1b2020, #151717 85%); border: 1px solid var(--line); border-radius: 16px; }
 h2 { font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.5; font-weight: 600; }

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="/portfolio-assets/panel.css">
   <script src="/admin/app.js" defer integrity="sha384-ziyrXh2jXvu8B77VKsH92Zd8d259EfYvrdHOoWLkvZCG5VXNVRPP3Ye4w4p4sPz5"></script>
   <script src="/portfolio-assets/portfolio.js" defer integrity="sha384-o3tGkPl8hcoBDOpbuEoGhWV4f8O0I5YbDn4u9sfzsX0B+lRhNjV675RPqy0Q6Bxl"></script>
-  <script src="/portfolio-assets/admin.js" defer integrity="sha384-YwYoHbgEs0EYYneM81B/b71SAfLAau/D1LR346lxi0vXRDJzS3tJhEBtw6V4PXq2"></script>
+  <script src="/portfolio-assets/admin.js" defer integrity="sha384-kDn+pBtoPfz3oBprdO+eZTEs2M768lY+g4CzmvU/ueWszdpE////0/6Chqp1DlAY"></script>
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوای پنل</a>
@@ -73,8 +73,12 @@
           </details>
           <label>فناوری‌ها<input name="stack" maxlength="300" placeholder="Python, FastAPI" dir="auto"></label>
           <label>لینک مخزن<input name="repo" type="url" maxlength="1500" placeholder="https://github.com/…" dir="ltr"></label>
-          <label>تصویر پروژه <small>JPG، PNG یا WebP تا ۵ مگابایت</small><input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></label>
-          <label>فایل پروژه <small>ZIP تا ۱۰ مگابایت</small><input type="file" name="archive" accept=".zip"></label>
+          <label>تصویر پروژه <small>JPG، PNG یا WebP تا ۵ مگابایت</small>
+            <span class="file-picker"><span class="file-action" aria-hidden="true">انتخاب تصویر</span><bdi class="file-name" aria-hidden="true">فایلی انتخاب نشده</bdi><input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></span>
+          </label>
+          <label>فایل پروژه <small>ZIP تا ۱۰ مگابایت</small>
+            <span class="file-picker"><span class="file-action" aria-hidden="true">انتخاب فایل</span><bdi class="file-name" aria-hidden="true">فایلی انتخاب نشده</bdi><input type="file" name="archive" accept=".zip"></span>
+          </label>
           <p id="attachments" class="attachments wide"></p>
           <label class="check wide"><input type="checkbox" name="published">انتشار در سایت</label>
           <div class="form-actions wide"><button type="submit" class="primary">ذخیرهٔ پروژه</button><button type="button" class="quiet" id="cancel">بستن</button></div>
@@ -96,7 +100,9 @@
             <h2 id="portraitTitle">عکس معرفی</h2>
           </div>
           <form id="portrait" class="portrait-form">
-            <label>تصویر جدید <small>JPG، PNG یا WebP تا ۵ مگابایت</small><input type="file" name="image" accept="image/jpeg,image/png,image/webp" required></label>
+            <label>تصویر جدید <small>JPG، PNG یا WebP تا ۵ مگابایت</small>
+              <span class="file-picker"><span class="file-action" aria-hidden="true">انتخاب تصویر</span><bdi class="file-name" aria-hidden="true">فایلی انتخاب نشده</bdi><input type="file" name="image" accept="image/jpeg,image/png,image/webp" required></span>
+            </label>
             <button type="submit" class="outline">ذخیرهٔ عکس</button>
           </form>
         </section>
