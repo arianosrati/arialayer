@@ -46,7 +46,8 @@ button:disabled { cursor: wait; opacity: .63; }
 .brand img { display: block; }
 .site-link, .quiet { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: .88rem; min-height: 44px; }
 .site-link:hover, .quiet:hover { color: var(--text); }
-.site-link span { font: 1rem/1 Arial, sans-serif; }
+.site-link span { position: relative; width: 10px; height: 10px; border-top: 1.5px solid currentColor; border-left: 1.5px solid currentColor; }
+.site-link span::after { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 1.5px; background: currentColor; transform: rotate(45deg); transform-origin: left center; }
 .quiet, .reveal { border: 0; background: transparent; padding-inline: 8px; }
 .top-actions .quiet { border-inline-start: 1px solid var(--line); padding-inline-start: 16px; }
 .access-layout { display: grid; place-items: center; min-height: calc(100svh - 70px); padding: 36px 0 max(36px, 7vh); }
