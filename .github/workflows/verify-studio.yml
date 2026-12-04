@@ -1,0 +1,33 @@
+name: ARIALAYER studio verification
+on:
+  push:
+    branches: [verify-aria-studio-install]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the studio in Chromium using a local fixture
+        run: |
+          echo "ARIA_QA_BROWSER=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          cp .github/qa/verify.mjs "$RUNNER_TEMP/verify.mjs"
+          ARIA_QA_BROWSER="$(command -v google-chrome)" node "$RUNNER_TEMP/verify.mjs" "$PWD"
+      - name: Check Cloudflare preview files and links
+        if: always()
+        run: node .github/qa/live.mjs https://444ed993.arialayer.pages.dev
+      - name: Store rendered fixture views for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-views
+          path: ${{ runner.temp }}/*.png
+          retention-days: 1
+          if-no-files-found: ignore
