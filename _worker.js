@@ -44,28 +44,107 @@ async function database(env) {
   return db;
 }
 
-async function requireAdmin(request, env) {
-  const candidate = /^Bearer ([!-~]{1,512})$/i.exec(request.headers.get("Authorization") || "")?.[1];
-  const denied = new HttpError(401, "کلید ورود درست نیست.");
-  if (!candidate) throw denied;
-  if (!/^[!-~]{32,512}$/.test(env.ADMIN_TOKEN || "")) {
-    throw new HttpError(503, "کلید مدیریت در Cloudflare تنظیم نشده است.");
+const cookieName = "__Host-aria_admin";
+const sessionSeconds = 8 * 60 * 60;
+const authInitialized = new WeakSet();
+const encoder = new TextEncoder();
+
+async function authDatabase(env) {
+  const db = await database(env);
+  if (!authInitialized.has(db)) {
+    const table = await db.prepare("SELECT name FROM sqlite_master WHERE name='panel_sessions'").first();
+    if (!table) await db.batch([
+      "CREATE TABLE IF NOT EXISTS panel_sessions (digest TEXT PRIMARY KEY, expires_at INTEGER NOT NULL) WITHOUT ROWID",
+      "CREATE TABLE IF NOT EXISTS panel_login_limits (client TEXT PRIMARY KEY, attempts INTEGER NOT NULL, resets_at INTEGER NOT NULL) WITHOUT ROWID",
+      "CREATE INDEX IF NOT EXISTS panel_limit_expiry ON panel_login_limits(resets_at)",
+      "CREATE INDEX IF NOT EXISTS panel_session_expiry ON panel_sessions(expires_at)",
+    ].map(sql => db.prepare(sql)));
+    authInitialized.add(db);
   }
-  const encoder = new TextEncoder();
-  const digest = async text => new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(text)));
-  const [expected, actual] = await Promise.all([digest(env.ADMIN_TOKEN), digest(candidate)]);
+  return db;
+}
+
+function normalizeMobile(value) {
+  if (typeof value !== "string" || value.length > 40) return "";
+  const digits = value.trim().replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 0x6f0))
+    .replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 0x660)).replace(/[\s()-]/g, "");
+  const local = digits.replace(/^(?:\+98|0098)/, "0");
+  return /^09\d{9}$/.test(local) ? local : "";
+}
+
+async function digest(text) {
+  return encode(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(text))));
+}
+
+async function sessionDigest(request, env) {
+  const cookie = (request.headers.get("Cookie") || "").split(/;\s*/)
+    .find(part => part.startsWith(cookieName + "="));
+  const token = cookie?.slice(cookieName.length + 1);
+  if (!env.PANEL_LOGIN || !token || !/^[\w-]{43}$/.test(token)) return null;
+  return digest("session\0" + env.PANEL_LOGIN + "\0" + token);
+}
+
+async function authenticated(request, env) {
+  const key = await sessionDigest(request, env);
+  if (!key) return false;
+  const db = await authDatabase(env);
+  return Boolean(await db.prepare("SELECT 1 FROM panel_sessions WHERE digest=? AND expires_at>unixepoch()")
+    .bind(key).first());
+}
+
+function cookieResponse(token, maxAge) {
+  const out = new Headers(headers);
+  out.set("Set-Cookie", cookieName + "=" + token + "; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=" + maxAge);
+  return new Response(null, {status: 204, headers: out});
+}
+
+async function login(request, env) {
+  // The salt and verifier live in the encrypted production binding. Both fields enter the KDF.
+  const binding = /^v1\.([A-Za-z0-9+/]{22}==)\.([A-Za-z0-9+/]{43}=)$/.exec(env.PANEL_LOGIN || "");
+  if (!binding) throw new HttpError(503, "ورود به پنل هنوز در Cloudflare تنظیم نشده است.");
+  const form = await readForm(request, 2048);
+  const mobile = normalizeMobile(form.get("mobile")), password = form.get("password");
+  const db = await authDatabase(env);
+  const client = await digest("limit\0" + binding[1] + "\0" + (request.headers.get("CF-Connecting-IP") || "unknown"));
+  const slot = await db.prepare(`INSERT INTO panel_login_limits(client, attempts, resets_at) VALUES (?,1,unixepoch()+900)
+    ON CONFLICT(client) DO UPDATE SET
+      attempts=CASE WHEN resets_at<=unixepoch() THEN 1 ELSE attempts+1 END,
+      resets_at=CASE WHEN resets_at<=unixepoch() THEN excluded.resets_at ELSE resets_at END
+    WHERE resets_at<=unixepoch() OR attempts<8 RETURNING attempts`).bind(client).first();
+  if (!slot) throw new HttpError(429, "تعداد تلاش‌های ورود زیاد است. تا ۱۵ دقیقهٔ دیگر دوباره تلاش کنید.");
+  const denied = new HttpError(401, "شماره موبایل یا رمز عبور درست نیست.");
+  if (!mobile || typeof password !== "string" || !password.length || password.length > 256) throw denied;
+  const key = await crypto.subtle.importKey("raw", encoder.encode(["arialayer-admin-v1", mobile, password].join("\0")),
+    "PBKDF2", false, ["deriveBits"]);
+  const actual = new Uint8Array(await crypto.subtle.deriveBits(
+    {name: "PBKDF2", hash: "SHA-256", iterations: 100000, salt: decode(binding[1])}, key, 256));
+  const expected = decode(binding[2]);
   let different = 0;
   for (let i = 0; i < expected.length; i++) different |= expected[i] ^ actual[i];
   if (different) throw denied;
+  const token = encode(crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const id = await digest("session\0" + env.PANEL_LOGIN + "\0" + token);
+  const previous = await sessionDigest(request, env);
+  await db.batch([
+    db.prepare("DELETE FROM panel_login_limits WHERE client=? OR resets_at<=unixepoch()").bind(client),
+    db.prepare("DELETE FROM panel_sessions WHERE digest=? OR expires_at<=unixepoch()").bind(previous),
+    db.prepare("INSERT INTO panel_sessions(digest, expires_at) VALUES (?,unixepoch()+?)").bind(id, sessionSeconds),
+  ]);
+  return cookieResponse(token, sessionSeconds);
 }
 
-async function readForm(request) {
+async function logout(request, env) {
+  const id = await sessionDigest(request, env);
+  if (id) await (await authDatabase(env)).prepare("DELETE FROM panel_sessions WHERE digest=?").bind(id).run();
+  return cookieResponse("", 0);
+}
+
+async function readForm(request, limit = 16 * MiB) {
   const type = request.headers.get("Content-Type") || "";
   if (!/^(multipart\/form-data|application\/x-www-form-urlencoded)\b/i.test(type) || !request.body) {
     throw new HttpError(415, "فرم یا فایل معتبر ارسال کنید.");
   }
   const tooLarge = new HttpError(413, "حجم درخواست بیش از حد مجاز است.");
-  const limit = 16 * MiB;
   if (Number(request.headers.get("Content-Length")) > limit) throw tooLarge;
   let received = 0;
   const bounded = request.body.pipeThrough(new TransformStream({
@@ -280,7 +359,16 @@ async function media(db, id, kind, headOnly) {
 async function api(request, env, path) {
   const method = request.method, read = method === "GET" || method === "HEAD";
   const admin = path.startsWith("/api/admin/");
-  if (admin) await requireAdmin(request, env);
+  if (!read && (admin || path.startsWith("/api/auth/"))) {
+    const origin = request.headers.get("Origin");
+    const sameOrigin = origin === new URL(request.url).origin ||
+      (!origin && request.headers.get("Sec-Fetch-Site") === "same-origin");
+    if (!sameOrigin) throw new HttpError(403, "این درخواست باید از خود پنل ارسال شود.");
+  }
+  if (path === "/api/auth/login" && method === "POST") return login(request, env);
+  if (path === "/api/auth/logout" && method === "POST") return logout(request, env);
+  if (path === "/api/auth/session" && read) return json({authenticated: await authenticated(request, env)});
+  if (admin && !await authenticated(request, env)) throw new HttpError(401, "برای دسترسی به پنل وارد شوید.");
   if (path === "/api/projects" || path === "/api/admin/projects") {
     if (read) return listProjects(await database(env), admin);
     if (admin && method === "POST") return saveProject(await database(env), request, null);
