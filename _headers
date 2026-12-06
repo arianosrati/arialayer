@@ -18,16 +18,3 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 /assets/motion.js
   Cache-Control: public, max-age=0, must-revalidate
-/admin
-  Cache-Control: no-store
-  X-Robots-Tag: noindex
-/admin.html
-  Cache-Control: no-store
-  X-Robots-Tag: noindex
-/admin/
-  Cache-Control: no-store
-  X-Robots-Tag: noindex
-/admin/sw.js
-  Cache-Control: no-cache
-/admin/offline
-  X-Robots-Tag: noindex

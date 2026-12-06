@@ -1,26 +1,6 @@
 # انتشار
 
-صفحه‌های عمومی و صفحهٔ مدیریت از ریشهٔ مخزن در پروژهٔ Pages به نام `arialayer` منتشر می‌شوند. درخواست‌های `/api/*` را فایل `_worker.js` اجرا می‌کند. انتشار با همان اتصال GitHub و همان پوشهٔ خروجی انجام می‌شود.
-
-## راه‌اندازی پنل
-
-1. در داشبورد Cloudflare یک پایگاه D1 برای این سایت بسازید. در تنظیمات پروژهٔ Pages، بخش Bindings، اتصال D1 با نام دقیق `DB` را در محیط Production به آن وصل کنید.
-2. در Variables and Secrets محیط Production یک Secret با نام `PANEL_LOGIN` بسازید. برای تولید مقدار آن، قطعهٔ زیر را روی رایانهٔ خود با Python 3 اجرا کنید. شماره را با ارقام لاتین و به شکل `09xxxxxxxxx` وارد کنید. خروجی را در Secret بگذارید.
-
-```python
-import base64, getpass, hashlib, secrets
-mobile = input("Mobile (09xxxxxxxxx): ").strip()
-password = getpass.getpass("Password: ")
-salt = secrets.token_bytes(16)
-material = "\0".join(("arialayer-admin-v1", mobile, password)).encode("utf-8")
-verifier = hashlib.pbkdf2_hmac("sha256", material, salt, 100000)
-print(".".join(("v1", base64.b64encode(salt).decode(), base64.b64encode(verifier).decode())))
-```
-
-3. پس از ذخیرهٔ Secret نسخه‌ای تازه منتشر کنید. تغییر این مقدار با انتشار نسخهٔ تازه، نشست‌های قبلی را باطل می‌کند. برای Preview از پایگاه و Secret جداگانه استفاده کنید.
-4. در `/admin/` با شماره موبایل و رمز عبور وارد شوید. پیش‌نویس فقط در پنل دیده می‌شود. با انتخاب «انتشار در سایت» پروژه و فایل‌های آن در صفحه‌های فارسی و انگلیسی قابل مشاهده می‌شوند.
-
-پروژه‌ها، عکس‌ها و فایل‌های ZIP در D1 نگهداری می‌شوند. پنل تصویر را در مرورگر به JPEG با ضلع حداکثر ۱۶۰۰ پیکسل تبدیل می‌کند. سقف ورودی تصویر ۵ و سقف ZIP ده مگابایت است. فایل‌ها به بخش‌های کوچک تقسیم و همراه همان تغییر پروژه در یک تراکنش ذخیره می‌شوند.
+این مخزن یک سایت استاتیک با فایل index.html در ریشه است و در حال حاضر از طریق اتصال GitHub به Cloudflare Pages منتشر می‌شود. تنظیمات فعال پروژه را حفظ کنید؛ وابستگی نصب‌شونده یا مرحلهٔ build جدید لازم نیست.
 
 پس از commit، در Cloudflare > Workers & Pages > arialayer > Deployments موفقیت انتشار همان commit را بررسی کنید.
 
