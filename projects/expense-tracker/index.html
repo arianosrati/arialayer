@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت هزینه‌ها با پایتون | Expense Tracker — آریا نصرتی</title>
+
+<meta name="description" content="دو نسخهٔ برنامهٔ مدیریت هزینه با پایتون را مقایسه کنید. کد ثبت و ویرایش هزینه، ذخیره در JSON، گزارش ماهانه و نتایج ۲۳ آزمون نسخهٔ دوم را ببینید.">
+<meta name="author" content="Aria Nosrati">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0f11">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://arialayer.ir/projects/expense-tracker/">
+<link rel="alternate" hreflang="fa" href="https://arialayer.ir/projects/expense-tracker/">
+<link rel="alternate" hreflang="en" href="https://arialayer.ir/en/projects/expense-tracker/">
+<link rel="alternate" hreflang="x-default" href="https://arialayer.ir/projects/expense-tracker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AriaLayer">
+<meta property="og:url" content="https://arialayer.ir/projects/expense-tracker/">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="مدیریت هزینه‌ها با پایتون | Expense Tracker — آریا نصرتی">
+<meta property="og:description" content="دو نسخهٔ برنامهٔ مدیریت هزینه با پایتون را مقایسه کنید. کد ثبت و ویرایش هزینه، ذخیره در JSON، گزارش ماهانه و نتایج ۲۳ آزمون نسخهٔ دوم را ببینید.">
+<meta property="og:image" content="https://arialayer.ir/assets/screenshots/v2-overview.png">
+<meta property="og:image:secure_url" content="https://arialayer.ir/assets/screenshots/v2-overview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="854">
+<meta property="og:image:height" content="550">
+<meta property="og:image:alt" content="جدول تاریخ‌دار V2 پس از ویرایش قهوه و حذف تاکسی">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مدیریت هزینه‌ها با پایتون | Expense Tracker — آریا نصرتی">
+<meta name="twitter:description" content="دو نسخهٔ برنامهٔ مدیریت هزینه با پایتون را مقایسه کنید. کد ثبت و ویرایش هزینه، ذخیره در JSON، گزارش ماهانه و نتایج ۲۳ آزمون نسخهٔ دوم را ببینید.">
+<meta name="twitter:image" content="https://arialayer.ir/assets/screenshots/v2-overview.png">
+<meta name="twitter:image:alt" content="جدول تاریخ‌دار V2 پس از ویرایش قهوه و حذف تاکسی">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ui/styles.cda8cdb3fcac6906ba16ae22.css" integrity="sha384-TkYyBGn1Gy5wV4F+Y/m8O0gKgA+tH8UtIo/M1KnGY2AW+84LJd4WAYXangCr/GfB" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://arialayer.ir/projects/expense-tracker/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://arialayer.ir/"},{"@type":"ListItem","position":2,"name":"پروژه‌ها","item":"https://arialayer.ir/projects/"},{"@type":"ListItem","position":3,"name":"مدیریت هزینه‌ها","item":"https://arialayer.ir/projects/expense-tracker/"}]},{"@type":"SoftwareSourceCode","@id":"https://arialayer.ir/projects/expense-tracker/#source","name":"Expense Tracker","url":"https://arialayer.ir/projects/expense-tracker/","description":"این برنامه را برای ثبت هزینه‌ها در ترمینال نوشتم. در نسخهٔ دوم، امکان ویرایش، ذخیره و گزارش ماهانه را اضافه کردم.","codeRepository":"https://github.com/arianosrati/expense-tracker","version":"v1.0.0","license":"https://github.com/arianosrati/expense-tracker/blob/7977d832488d740789d6ee18ca0b60e4ab3c835e/LICENSE","inLanguage":"fa","mainEntityOfPage":{"@id":"https://arialayer.ir/projects/expense-tracker/#page"},"image":"https://arialayer.ir/assets/screenshots/v2-overview.png","programmingLanguage":"Python","author":{"@type":"Person","@id":"https://arialayer.ir/#aria","name":"آریا نصرتی","url":"https://arialayer.ir/"}},{"@type":"WebPage","@id":"https://arialayer.ir/projects/expense-tracker/#page","url":"https://arialayer.ir/projects/expense-tracker/","name":"مدیریت هزینه‌ها با پایتون | Expense Tracker — آریا نصرتی","description":"دو نسخهٔ برنامهٔ مدیریت هزینه با پایتون را مقایسه کنید. کد ثبت و ویرایش هزینه، ذخیره در JSON، گزارش ماهانه و نتایج ۲۳ آزمون نسخهٔ دوم را ببینید.","inLanguage":"fa","isPartOf":{"@id":"https://arialayer.ir/#website"},"breadcrumb":{"@id":"https://arialayer.ir/projects/expense-tracker/#breadcrumbs"},"mainEntity":{"@id":"https://arialayer.ir/projects/expense-tracker/#source"}}]}</script>
+<script defer src="/assets/ui/motion.b7779dc9c74f28cf1422c5fe.js" integrity="sha384-a/Ulc+bK9ZSlg9dGsur3gyzxszrKEUpKxvfHLeMMub9LbCr8jLKN+p6P9MW9XodD" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-project">
+<a tabindex="0" class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header id="top" class="masthead"><div class="wrap header">
+  <a tabindex="0" class="brand" dir="ltr" href="/"><img src="/assets/arialayer-mark.svg" width="42" height="42" alt=""><span>ARIA<span>LAYER</span></span></a>
+  <button id="nav-toggle" class="menu-control" type="button" aria-controls="primary-nav" aria-expanded="false" hidden><span>فهرست</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
+  <a tabindex="0" class="menu-control menu-link" href="#primary-nav"><span>فهرست</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></a>
+  <nav id="primary-nav" tabindex="-1" aria-label="منوی اصلی">
+    <a tabindex="0" href="/projects/" aria-current="location">پروژه‌ها</a>
+<a tabindex="0" href="/learning/">مسیر یادگیری</a>
+<a tabindex="0" href="/#about">دربارهٔ من</a>
+<a tabindex="0" href="/#skills" class="nav-skills">مهارت‌ها</a>
+<a tabindex="0" href="/#contact">ارتباط</a>
+<a tabindex="0" href="/playground/" class="nav-lab"><svg class="icon i-code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>محیط اجرای کد</a>
+
+  </nav>
+  <a tabindex="0" id="language" class="language" lang="en" hreflang="en" dir="ltr" href="/en/projects/expense-tracker/"><svg class="icon i-globe" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M3 12h18M12 2.7c4.8 4.5 4.8 14.1 0 18.6-4.8-4.5-4.8-14.1 0-18.6Z"/></svg>English</a>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap case"><nav class="crumbs" aria-label="مسیر صفحه"><ol><li><a tabindex="0" href="/">خانه</a></li><li><a tabindex="0" href="/projects/">پروژه‌ها</a></li><li><span aria-current="page">مدیریت هزینه‌ها</span></li></ol></nav>
+  <header class="page-intro banner">
+    <svg class="contours" aria-hidden="true" focusable="false" viewBox="0 0 440 174" fill="none">
+      <defs><linearGradient id="filament" x1="72" y1="0" x2="240" y2="171" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#177177" stop-opacity=".2"/><stop offset=".48" stop-color="#58d5d7"/><stop offset="1" stop-color="#24818b" stop-opacity=".09"/>
+      </linearGradient></defs>
+      <g stroke="url(#filament)" stroke-width="1"><path opacity="0.34" d="M28 -6V111q0 34 34 34H446"/><path opacity="0.39" d="M36 -6V104q0 33 33 33H446"/><path opacity="0.43" d="M44 -6V97q0 32 32 32H446"/><path opacity="0.48" d="M52 -6V90q0 31 31 31H446"/><path opacity="0.52" d="M60 -6V83q0 30 30 30H446"/><path opacity="0.57" d="M68 -6V76q0 29 29 29H446"/><path opacity="0.62" d="M76 -6V69q0 28 28 28H446"/><path opacity="0.66" d="M84 -6V62q0 27 27 27H446"/><path opacity="0.71" d="M92 -6V55q0 26 26 26H446"/><path opacity="0.75" d="M100 -6V48q0 25 25 25H446"/><path opacity="0.80" d="M108 -6V41q0 24 24 24H446"/></g>
+      <path d="M124 12v16q0 21 21 21h117" stroke="#55edeb" stroke-width="1.5" opacity=".8"/>
+      <rect x="134" y="12" width="10" height="10" rx="1.6" fill="#56fafa"/>
+    </svg>
+    <h1 dir="ltr">Expense Tracker</h1>
+    <p class="intro">این برنامه را برای ثبت هزینه‌ها در ترمینال نوشتم. در نسخهٔ دوم، امکان ویرایش، ذخیره و گزارش ماهانه را اضافه کردم.</p>
+    <div class="subnav">
+      <a tabindex="0" href="#contributions">نحوه توسعه و مشارکت <svg class="icon i-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a tabindex="0" href="#setup">اجرای محلی <svg class="icon i-down" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <a tabindex="0" class="line-link" dir="auto" href="https://github.com/arianosrati/expense-tracker" rel="noopener noreferrer">GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+    </div>
+  </header>
+  <section id="versions" aria-labelledby="variants-title" data-default="v2">
+    <div class="row section-bar">
+      <h2 id="variants-title">نسخه‌های برنامه</h2>
+      <nav class="versions" aria-label="انتخاب نسخه">
+        <a tabindex="0" data-choice="v1" href="#version-v1" dir="ltr">V1</a><a tabindex="0" data-choice="v2" href="#version-v2" dir="ltr">V2</a>
+      </nav>
+      <div id="active-launch"></div>
+    </div>
+    <article class="variant" id="version-v1" data-version="v1" aria-labelledby="heading-v1">
+  <div class="feature">
+    <div class="feature-copy">
+      <h3 id="heading-v1">ثبت و جست‌وجوی هزینه‌ها</h3>
+      <p>هزینه‌ها را با عنوان، مبلغ و دسته ثبت کنید. تا زمانی که برنامه باز است می‌توانید فهرست را جست‌وجو یا فیلتر کنید، ردیفی را با شناسه حذف کنید و جمع کل را ببینید.</p>
+      <div class="actions version-actions"><a tabindex="0" class="btn primary launch" href="/playground/?project=expense-tracker&amp;version=v1&amp;mode=python" aria-label="خودتان امتحان کنید · Expense Tracker V1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span>خودتان امتحان کنید</span></a><a tabindex="0" class="line-link" dir="auto" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v1" rel="noopener noreferrer">کد این نسخه <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
+    </div>
+    <div class="terminal-art">
+    <div class="shot-heading"><span><svg class="icon i-terminal" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> خروجی ترمینال</span><bdi dir="ltr">V1</bdi></div>
+    <figure class="shot showcase"><a tabindex="0" class="open-image" href="/assets/screenshots/v1-overview.png" aria-label="بزرگ‌نمایی · خروجی V1 با سه ردیف قهوه، اینترنت و تاکسی"><img src="/assets/screenshots/v1-overview.png" width="742" height="448" loading="lazy" fetchpriority="low" decoding="async" alt="خروجی V1 با سه ردیف قهوه، اینترنت و تاکسی"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><figcaption>سه هزینه به مبلغ کل ۵۵۰٬۰۰۰، با شناسه‌های ۱ تا ۳.</figcaption></figure>
+  </div>
+  </div>
+  <div class="case-notes">
+    <details class="fold"><summary><svg class="icon i-stack" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>طراحی و محدودیت‌ها<span class="plus" aria-hidden="true"></span></summary>
+      <div class="subgrid">
+        <div><h4>مسئله</h4><p>برای دانستن اینکه این ماه چقدر خرج کرده‌ام، باید بتوانم هر هزینه را پیدا کنم، اشتباه‌ها را اصلاح کنم و جمع یک دسته را جدا ببینم.</p></div>
+        <div><h4>روند توسعه</h4><p>اول عملیات اصلی را در یک فایل کنار هم گذاشتم. وقتی تاریخ و گزارش اضافه شد، منوی ترمینال، قواعد هزینه‌ها و ذخیره‌سازی را از هم جدا کردم.</p></div>
+        <div><h4>تصمیم‌های فنی</h4><p>تمام عملیات در <bdi dir="ltr">main.py</bdi> است. هر تابع روی فهرستی از دیکشنری‌ها کار می‌کند. عنوان خالی یا مبلغ نامعتبر باعث می‌شود برنامه دوباره سؤال کند.</p></div>
+        <div><h4>محدودیت‌های نسخه</h4><p>با خروج، فهرست از بین می‌رود. امکان ویرایش یا ثبت تاریخ در این نسخه وجود ندارد.</p>
+          
+        </div>
+      </div>
+    </details>
+    
+    <details class="fold"><summary><svg class="icon i-code" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>شواهد فنی و مشارکت در این نسخه<span class="plus" aria-hidden="true"></span></summary>
+      
+      <ul class="proof-list"><li><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v1">برنامهٔ تک‌فایلی <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a><p>در نسخهٔ اول، تابع‌های جدا روی یک فهرست از دیکشنری‌ها کار می‌کنند.</p></li><li><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e">مخزن و راهنمای پروژه <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a><p>تاریخچهٔ تغییرات، قواعد نادیده‌گرفتن فایل‌ها و راهنمای اجرای دوزبانه را در مخزن منتشر کرده‌ام.</p></li></ul>
+    </details>
+  </div>
+  <div class="related"><h4>مراحل مرتبط در مسیر یادگیری</h4><div class="connections"><a tabindex="0" class="stage-link" href="/learning/#stage-01"><span class="index">۰۱</span><span>پایتون پایه و حل مسئله</span><svg class="icon i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a tabindex="0" class="stage-link" href="/learning/#stage-03"><span class="index">۰۳</span><span>ابزار توسعه، <bdi dir="ltr">Git</bdi> و مبانی وب</span><svg class="icon i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+  </article><article class="variant" id="version-v2" data-version="v2" aria-labelledby="heading-v2">
+  <div class="feature">
+    <div class="feature-copy">
+      <h3 id="heading-v2">ویرایش، ذخیره و گزارش ماهانه</h3>
+      <p>هر هزینه را با تاریخ ذخیره کنید و بعداً تغییر دهید. گزارش ماهانه، جمع هزینه‌ها را به تفکیک دسته نشان می‌دهد.</p>
+      <div class="actions version-actions"><a tabindex="0" class="btn primary launch" href="/playground/?project=expense-tracker&amp;version=v2&amp;mode=python" aria-label="خودتان امتحان کنید · Expense Tracker V2"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span>خودتان امتحان کنید</span></a><a tabindex="0" class="line-link" dir="auto" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v2" rel="noopener noreferrer">کد این نسخه <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
+    </div>
+    <div class="terminal-art">
+    <div class="shot-heading"><span><svg class="icon i-terminal" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> خروجی ترمینال</span><bdi dir="ltr">V2</bdi></div>
+    <figure class="shot showcase"><a tabindex="0" class="open-image" href="/assets/screenshots/v2-overview.png" aria-label="بزرگ‌نمایی · جدول تاریخ‌دار V2 پس از ویرایش قهوه و حذف تاکسی"><img src="/assets/screenshots/v2-overview.png" width="854" height="550" loading="lazy" fetchpriority="low" decoding="async" alt="جدول تاریخ‌دار V2 پس از ویرایش قهوه و حذف تاکسی"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><figcaption>پس از تغییر مبلغ قهوه و حذف ردیف ۳، چهار هزینه با جمع ۱٬۱۵۰٬۰۰۰ باقی مانده‌اند.</figcaption></figure>
+  </div>
+  </div>
+  <div class="case-notes">
+    <details class="fold"><summary><svg class="icon i-stack" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>طراحی و محدودیت‌ها<span class="plus" aria-hidden="true"></span></summary>
+      <div class="subgrid">
+        <div><h4>مسئله</h4><p>برای دانستن اینکه این ماه چقدر خرج کرده‌ام، باید بتوانم هر هزینه را پیدا کنم، اشتباه‌ها را اصلاح کنم و جمع یک دسته را جدا ببینم.</p></div>
+        <div><h4>روند توسعه</h4><p>اول عملیات اصلی را در یک فایل کنار هم گذاشتم. وقتی تاریخ و گزارش اضافه شد، منوی ترمینال، قواعد هزینه‌ها و ذخیره‌سازی را از هم جدا کردم.</p></div>
+        <div><h4>تصمیم‌های فنی</h4><p>مدل و اعتبارسنجی از منو جدا هستند. دکوراتور، نام و نتیجهٔ عملیات را ثبت می‌کند. پیش از جایگزینی فایل <bdi dir="ltr">JSON</bdi>، دادهٔ تازه در فایل موقت نوشته می‌شود تا نوشتن ناموفق، نسخهٔ سالم را خراب نکند. تاریخ خالی در ثبت هزینه، تاریخ روز را می‌گذارد. در ویرایش، کادر خالی مقدار قبلی را حفظ می‌کند.</p></div>
+        <div><h4>محدودیت‌های نسخه</h4><p>نسخهٔ دسکتاپ برای یک کاربر و یک فرایند است. چند اجرای هم‌زمان روی یک فایل پشتیبانی نمی‌شود. پس از شروع دوباره، امکان استفادهٔ مجدد از شناسهٔ حذف‌شده وجود دارد.</p>
+          <p>مسیر داده در اجرای محلی</p><code dir="ltr">expense_tracker_v2/data/expenses.json</code>
+        </div>
+      </div>
+    </details>
+    <details class="fold"><summary><svg class="icon i-terminal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>تصاویر گزارش‌ها و نتایج آزمون<span class="plus" aria-hidden="true"></span></summary>
+      <div class="gallery"><figure class="shot"><a tabindex="0" class="open-image" href="/assets/screenshots/v2-category-report.png" aria-label="بزرگ‌نمایی · گزارش دسته‌بندی برای چهار هزینه"><img src="/assets/screenshots/v2-category-report.png" width="451" height="522" loading="lazy" fetchpriority="low" decoding="async" alt="گزارش دسته‌بندی برای چهار هزینه"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><figcaption>خوراک و قبض‌ها هرکدام ۳۵۰٬۰۰۰ و آموزش ۴۵۰٬۰۰۰ است.</figcaption></figure><figure class="shot"><a tabindex="0" class="open-image" href="/assets/screenshots/v2-monthly-report.png" aria-label="بزرگ‌نمایی · گزارش ماه دسامبر ۲۰۲۶ در ترمینال"><img src="/assets/screenshots/v2-monthly-report.png" width="448" height="524" loading="lazy" fetchpriority="low" decoding="async" alt="گزارش ماه دسامبر ۲۰۲۶ در ترمینال"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><figcaption>سه هزینه در دسامبر جمعاً ۷۰۰٬۰۰۰ شده‌اند. کتاب مربوط به نوامبر است.</figcaption></figure><figure class="shot"><a tabindex="0" class="open-image" href="/assets/screenshots/automated-tests.png" aria-label="بزرگ‌نمایی · نتیجهٔ موفق آزمون‌های سرویس، گزارش و ذخیره‌سازی در V2"><img src="/assets/screenshots/automated-tests.png" width="1421" height="1170" loading="lazy" fetchpriority="low" decoding="async" alt="نتیجهٔ موفق آزمون‌های سرویس، گزارش و ذخیره‌سازی در V2"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></a><figcaption>در این اجرای ثبت‌شده، هر ۲۳ آزمون با موفقیت تمام شده است.</figcaption></figure></div>
+    </details>
+    <details class="fold"><summary><svg class="icon i-code" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>شواهد فنی و مشارکت در این نسخه<span class="plus" aria-hidden="true"></span></summary>
+      <dl class="roles"><div><dt>آزمون‌های نسخهٔ دوم</dt><dd>برای بررسی منطق برنامه و ذخیره‌سازی، هر ۲۳ آزمون واحد را اجرا کردم. <a tabindex="0" class="inline" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v2/tests">آزمون‌های <bdi dir="ltr">V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></dd></div></dl>
+      <ul class="proof-list"><li><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v2">ماژول‌های نسخهٔ دوم <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a><p>در نسخهٔ دوم، کلاس هزینه، اعتبارسنجی، ذخیرهٔ <bdi dir="ltr">JSON</bdi> و دکوراتور ثبت عملیات در فایل‌های جدا قرار دارند.</p></li><li><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v2/tests">آزمون‌های <bdi dir="ltr">V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a><p>۲۳ آزمون واحد پایتون برای عملیات، گزارش و ذخیره‌سازی دارم. این آزمون‌ها رفتار یک <bdi dir="ltr">API</bdi> را پوشش نمی‌دهند.</p></li><li><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/actions/runs/49097686661">اجرای ثبت‌شدهٔ <bdi dir="ltr">CI</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a><p>در اجرای ثبت‌شده، آزمون‌ها با پایتون ۳٫۱۰ و ۳٫۱۴ روی ویندوز و اوبونتو موفق بودند.</p></li><li><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/releases/tag/v1.0.0">انتشار نسخه <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a><p>هر دو پیاده‌سازی را همراه با راهنمای اجرا در یک انتشار برچسب‌دار قرار دادم.</p></li></ul>
+    </details>
+  </div>
+  <div class="related"><h4>مراحل مرتبط در مسیر یادگیری</h4><div class="connections"><a tabindex="0" class="stage-link" href="/learning/#stage-02"><span class="index">۰۲</span><span>پایتون پیشرفته و کدنویسی ساختاریافته</span><svg class="icon i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a tabindex="0" class="stage-link" href="/learning/#stage-03"><span class="index">۰۳</span><span>ابزار توسعه، <bdi dir="ltr">Git</bdi> و مبانی وب</span><svg class="icon i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a tabindex="0" class="stage-link" href="/learning/#stage-10"><span class="index">۱۰</span><span>تست‌نویسی و کنترل کیفیت</span><svg class="icon i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a tabindex="0" class="stage-link" href="/learning/#stage-13"><span class="index">۱۳</span><span><bdi dir="ltr">CI</bdi> و آماده‌سازی نسخه حرفه‌ای</span><svg class="icon i-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+  </article>
+  </section>
+  <section id="contributions" class="section compact split" aria-labelledby="role-title">
+    <div><h2 class="section-title" id="role-title"><span class="layer-mark" aria-hidden="true"></span>نحوه توسعه و مشارکت</h2><p>کد هر دو نسخهٔ برنامه را خودم نوشتم. گاهی از هوش مصنوعی خواستم مفهومی را برایم توضیح دهد و آنچه آموختم در پیاده‌سازی برنامه به کار بردم.</p></div>
+    <dl class="roles"><div><dt>طراحی و پیاده‌سازی</dt><dd>نسخهٔ اول را با چند تابع در یک فایل ساختم. در نسخهٔ دوم، منطق برنامه، ذخیره‌سازی و گزارش‌گیری را به ماژول‌های جداگانه منتقل کردم.</dd></div><div><dt>بررسی و آزمون</dt><dd>هر دو نسخه را در ترمینال بررسی کردم و آزمون‌های خودکار نسخهٔ دوم را اجرا کردم.</dd></div><div><dt>انتشار</dt><dd>انتشار هر دو نسخه را همراه با مستندات فارسی و انگلیسی در <bdi dir="ltr">GitHub</bdi> مدیریت کردم. <a tabindex="0" class="inline" href="https://github.com/arianosrati/expense-tracker/releases/tag/v1.0.0">انتشار نسخه <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></dd></div></dl>
+  </section>
+  <details id="setup" class="fold setup" open data-optional>
+    <summary><svg class="icon i-terminal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>اجرای محلی<span class="plus" aria-hidden="true"></span></summary>
+    <div class="split">
+      <div>
+        <p>انتشار را دریافت و از حالت فشرده خارج کنید. در پوشهٔ اصلی، هر بار یکی از دستورها را اجرا کنید. پایتون ۳٫۱۰ یا جدیدتر برای هر دو پیشنهاد می‌شود و برای <bdi dir="ltr">V2</bdi> لازم است. همهٔ وابستگی‌ها در کتابخانهٔ استاندارد هستند.</p><p>مبلغ‌ها عدد صحیح مثبت‌اند و همه باید در یک واحد پولی وارد شوند. برنامه تبدیل ارز انجام نمی‌دهد.</p><ul class="tags"><li dir="ltr">Python</li><li dir="ltr">JSON</li><li dir="ltr">unittest</li><li dir="ltr">GitHub Actions</li></ul>
+        <div class="actions tight"><a tabindex="0" class="line-link" dir="auto" href="https://github.com/arianosrati/expense-tracker/releases/tag/v1.0.0" rel="noopener noreferrer">دریافت انتشار <bdi dir="ltr">v1.0.0</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a> <a tabindex="0" class="line-link" dir="auto" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e" rel="noopener noreferrer">کد ثابت <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a> <a tabindex="0" class="line-link" dir="auto" href="https://github.com/arianosrati/expense-tracker/blob/7977d832488d740789d6ee18ca0b60e4ab3c835e/LICENSE" rel="noopener noreferrer">مجوز <bdi dir="ltr">MIT</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
+      </div>
+      <div>
+        <h3><bdi dir="ltr">V1</bdi></h3><pre class="command" dir="ltr" tabindex="0"><code>python expense_tracker_v1/main.py</code></pre><h3><bdi dir="ltr">V2</bdi></h3><pre class="command" dir="ltr" tabindex="0"><code>python expense_tracker_v2/main.py</code></pre>
+        <h3>آزمون‌ها · <bdi dir="ltr">V2</bdi></h3><p>۱۷ آزمون برای سرویس‌ها و گزارش‌ها و ۶ آزمون برای ذخیره‌سازی وجود دارد. مواردی مثل تاریخ نامعتبر، شناسهٔ تکراری، دادهٔ فارسی و ناموفق بودن جایگزینی فایل بررسی می‌شوند.</p><pre class="command" dir="ltr" tabindex="0"><code>cd expense_tracker_v2
+python -m unittest discover -s tests -v</code></pre>
+      </div>
+    </div>
+  </details></div>
+</main>
+<footer class="wrap footer">
+  <a tabindex="0" class="brand" dir="ltr" href="/" aria-label="AriaLayer"><img width="28" height="28" src="/assets/arialayer-mark.svg" alt="">ARIALAYER</a>
+  <nav class="foot-nav" aria-label="پیوندهای صفحهٔ اصلی"><a tabindex="0" href="/#about">دربارهٔ من</a><a tabindex="0" href="/#skills">مهارت‌ها</a><a tabindex="0" href="/#contact">ارتباط</a></nav>
+  <a tabindex="0" class="up" href="#top">بازگشت به بالا <svg class="icon i-up" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a>
+</footer>
+<dialog class="viewer" aria-labelledby="image-caption">
+    <form method="dialog"><button class="btn" autofocus>بستن تصویر <span aria-hidden="true">×</span></button></form>
+    <div class="zoom-body" role="region" aria-label="نمای بزرگ تصویر" tabindex="0"></div><p id="image-caption"></p>
+  </dialog>
+</body>
+</html>

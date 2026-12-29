@@ -1,2 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url><loc>https://arialayer.ir/</loc><lastmod>2026-10-29</lastmod><xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/"/><xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/"/></url><url><loc>https://arialayer.ir/en/</loc><lastmod>2026-10-29</lastmod><xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/"/><xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/"/></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://arialayer.ir/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/"/>
+  </url>
+  <url>
+    <loc>https://arialayer.ir/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/projects/"/>
+  </url>
+  <url>
+    <loc>https://arialayer.ir/learning/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/learning/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/learning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/learning/"/>
+  </url>
+  <url>
+    <loc>https://arialayer.ir/projects/expense-tracker/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/projects/expense-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/projects/expense-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/projects/expense-tracker/"/>
+  </url>
+  <url>
+    <loc>https://arialayer.ir/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/"/>
+  </url>
+  <url>
+    <loc>https://arialayer.ir/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/projects/"/>
+  </url>
+  <url>
+    <loc>https://arialayer.ir/en/learning/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/learning/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/learning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/learning/"/>
+  </url>
+  <url>
+    <loc>https://arialayer.ir/en/projects/expense-tracker/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arialayer.ir/projects/expense-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arialayer.ir/en/projects/expense-tracker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arialayer.ir/projects/expense-tracker/"/>
+  </url>
+</urlset>

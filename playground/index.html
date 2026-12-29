@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محیط اجرای کد | AriaLayer Playground</title>
+
+<meta name="description" content="کد نمونه‌ها را تغییر دهید و با داده‌های آزمایشی در مرورگر خود اجرا کنید. پیام‌های برنامه و نتیجهٔ هر تغییر را در ترمینال ببینید.">
+<meta name="author" content="Aria Nosrati">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0b0f11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AriaLayer">
+<meta property="og:url" content="https://arialayer.ir/playground/">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="محیط اجرای کد | AriaLayer Playground">
+<meta property="og:description" content="کد نمونه‌ها را تغییر دهید و با داده‌های آزمایشی در مرورگر خود اجرا کنید. پیام‌های برنامه و نتیجهٔ هر تغییر را در ترمینال ببینید.">
+<meta property="og:image" content="https://arialayer.ir/assets/arianosrati.png?v=278153fdd1cf9288">
+<meta property="og:image:secure_url" content="https://arialayer.ir/assets/arianosrati.png?v=278153fdd1cf9288">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1082">
+<meta property="og:image:height" content="1453">
+<meta property="og:image:alt" content="آریا نصرتی با عینک مشکی و لباس قهوه‌ای در خودرو">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="محیط اجرای کد | AriaLayer Playground">
+<meta name="twitter:description" content="کد نمونه‌ها را تغییر دهید و با داده‌های آزمایشی در مرورگر خود اجرا کنید. پیام‌های برنامه و نتیجهٔ هر تغییر را در ترمینال ببینید.">
+<meta name="twitter:image" content="https://arialayer.ir/assets/arianosrati.png?v=278153fdd1cf9288">
+<meta name="twitter:image:alt" content="آریا نصرتی با عینک مشکی و لباس قهوه‌ای در خودرو">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ui/styles.cda8cdb3fcac6906ba16ae22.css" integrity="sha384-TkYyBGn1Gy5wV4F+Y/m8O0gKgA+tH8UtIo/M1KnGY2AW+84LJd4WAYXangCr/GfB" crossorigin="anonymous">
+
+<script defer src="/assets/ui/motion.b7779dc9c74f28cf1422c5fe.js" integrity="sha384-a/Ulc+bK9ZSlg9dGsur3gyzxszrKEUpKxvfHLeMMub9LbCr8jLKN+p6P9MW9XodD" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/immutable/playground.8e7ed7639f2f51d7b9318562.css" integrity="sha384-6Mk9uQvsAoFHkHE0L8G+wQvCUM+DKrZ87vEcGMQKr5ASKq4lAjoV1eLBkh8kFd7g" crossorigin="anonymous">
+<script type="module" src="/assets/immutable/playground.6377805064558dc783c31196.js" integrity="sha384-q0+5q2LuLvvnCLN7I1O9acpv26U+Ex/mgvD3VrgZyYFUxXpGGF776mdl0/3XWrA9" crossorigin="anonymous"></script>
+</head>
+<body class="page-playground">
+<a tabindex="0" class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header id="top" class="masthead"><div class="wrap header">
+  <a tabindex="0" class="brand" dir="ltr" href="/"><img src="/assets/arialayer-mark.svg" width="42" height="42" alt=""><span>ARIA<span>LAYER</span></span></a>
+  <button id="nav-toggle" class="menu-control" type="button" aria-controls="primary-nav" aria-expanded="false" hidden><span>فهرست</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
+  <a tabindex="0" class="menu-control menu-link" href="#primary-nav"><span>فهرست</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></a>
+  <nav id="primary-nav" tabindex="-1" aria-label="منوی اصلی">
+    <a tabindex="0" href="/projects/">پروژه‌ها</a>
+<a tabindex="0" href="/learning/">مسیر یادگیری</a>
+<a tabindex="0" href="/#about">دربارهٔ من</a>
+<a tabindex="0" href="/#skills" class="nav-skills">مهارت‌ها</a>
+<a tabindex="0" href="/#contact">ارتباط</a>
+<a tabindex="0" href="/playground/" aria-current="page" class="nav-lab"><svg class="icon i-code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>محیط اجرای کد</a>
+
+  </nav>
+  <a tabindex="0" id="language" class="language" lang="en" hreflang="en" dir="ltr" href="/en/playground/"><svg class="icon i-globe" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M3 12h18M12 2.7c4.8 4.5 4.8 14.1 0 18.6-4.8-4.5-4.8-14.1 0-18.6Z"/></svg>English</a>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap lab"><nav class="crumbs" aria-label="مسیر صفحه"><ol><li><a tabindex="0" href="/">خانه</a></li><li><span aria-current="page">محیط اجرای کد</span></li></ol></nav>
+    <div class="lab-title"><div><h1 dir="ltr"><span class="layer-mark" aria-hidden="true"></span> AriaLayer Playground</h1><p>بنویسید. اجرا کنید. کشف کنید.</p></div></div>
+    <div class="lab-error" id="problem" role="alert" hidden><p id="reason"></p>
+      <div class="actions tight"><a tabindex="0" href="/playground/" class="line-link">انتخاب دوباره</a>
+      <a tabindex="0" class="line-link back" href="/projects/">بازگشت به پروژه</a>
+      <button class="btn secondary" id="retry" hidden type="button">تلاش دوباره</button></div>
+    </div>
+    <p id="opening" role="status" hidden>در حال باز کردن فایل‌ها…</p>
+    <section id="selector">
+      
+      <article class="lab-card">
+          <div class="lab-project">
+            <h2><a tabindex="0" href="/projects/expense-tracker/"><bdi dir="ltr">Expense Tracker</bdi></a></h2>
+            <p>با این ابزار پایتون، هزینه‌های روزانه را ثبت کنید و ببینید هر ماه چقدر برای هر دسته خرج کرده‌اید.</p>
+            <a tabindex="0" class="line-link" href="/projects/expense-tracker/#setup">اجرای محلی <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+          </div>
+          <div class="lab-choices">
+            <div class="current-choice"><h3><bdi dir="ltr">V2</bdi> <span>ویرایش، ذخیره و گزارش ماهانه</span></h3><a tabindex="0" class="btn primary launch" href="/playground/?project=expense-tracker&amp;version=v2&amp;mode=python" aria-label="خودتان امتحان کنید · Expense Tracker V2"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span>خودتان امتحان کنید</span></a></div>
+            <nav class="lab-links" aria-label="Expense Tracker">
+              <a tabindex="0" href="/playground/?project=expense-tracker&amp;version=v1&amp;mode=python"><bdi dir="ltr">V1</bdi> <span>ثبت و جست‌وجوی هزینه‌ها</span><svg class="icon i-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </nav>
+          </div>
+        </article>
+      <noscript><p>ویرایشگر به جاوااسکریپت نیاز دارد. اجرای محلی در صفحهٔ پروژه در دسترس است.</p></noscript>
+    </section>
+    <section id="workspace" hidden aria-labelledby="selected">
+    <div class="workspace-header">
+      <div class="choose">
+        <h2 id="selected" dir="ltr"></h2>
+        <label><span class="sr">پروژه</span><select id="lab-project" dir="ltr"></select></label>
+        <label><span class="sr">نسخه</span><select id="lab-version" dir="ltr"></select></label>
+        <label hidden><span class="sr">محیط اجرا</span><select id="lab-mode"></select></label>
+      </div>
+      <a tabindex="0" class="line-link back"><svg class="icon i-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg><span>بازگشت<span class="back-context"> به پروژه</span></span></a>
+    </div>
+    <div class="studio">
+    <div class="lab-toolbar">
+      <p class="safety"><svg class="icon i-lock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> اجرا در مرورگر · فقط دادهٔ آزمایشی</p>
+      <div class="run-group">
+        <strong role="status" id="status" aria-atomic="true"></strong>
+        <button class="btn primary" id="run" type="button" disabled><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg> اجرا</button>
+        <button class="btn secondary" id="stop" type="button" hidden disabled><svg class="icon i-stop" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="5" y="5" rx="2" fill="currentColor"/></svg> توقف</button>
+      </div>
+      <div class="lab-switch" role="group" aria-label="نمای محیط اجرا">
+        <button id="show-editor" aria-controls="editor-pane" aria-pressed="true" type="button"><svg class="icon i-code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg> ویرایشگر</button>
+        <button id="show-terminal" aria-controls="terminal-pane" aria-pressed="false" type="button"><svg class="icon i-terminal" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> ترمینال</button>
+      </div>
+    </div>
+    <div id="runtime-progress" hidden>
+      <label for="load-meter">دریافت و بررسی پایتون</label>
+      <progress id="load-meter" max="2"></progress>
+    </div>
+    <p id="fault" role="alert" hidden></p>
+    <div class="lab-grid" data-view="editor">
+      <section id="editor-pane" aria-labelledby="editor-title">
+        <div class="pane-head file-bar">
+          <h3 id="editor-title"><svg class="icon i-code" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg> آزمایش کد</h3>
+          <label for="files" class="sr">فایل</label>
+          <select id="files" dir="ltr"></select>
+          <span id="entry"></span><span id="edited" hidden>ذخیره‌نشده</span>
+          <button type="button" id="copy"><svg class="icon i-copy" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg> کپی</button>
+        </div>
+        <div class="editor-frame" dir="ltr">
+          <pre id="numbers" aria-hidden="true"></pre>
+          <div class="code-field">
+            <pre id="highlight" aria-hidden="true"></pre>
+            <textarea id="code" dir="ltr" lang="en" wrap="off" rows="16" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="کد پایتون" aria-describedby="key-hint" maxlength="65536"></textarea>
+          </div>
+        </div>
+        <div class="editor-bottom">
+          <label class="plain"><input type="checkbox" id="plain"> متن ساده</label>
+          <button type="button" class="wrap-code" id="wrap-code" aria-pressed="true" aria-controls="code" aria-label="نمایش چندخطی سطرهای بلند" title="نمایش چندخطی سطرهای بلند"><svg class="icon i-wrap" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 11h13.5a4 4 0 0 1 0 8H12m3.3-3.3L12 19l3.3 3.3M3 17h4"/></svg></button>
+          <span id="key-hint">خروج از ویرایشگر با <kbd>Esc</kbd></span>
+        </div>
+      </section>
+      <section id="terminal-pane" aria-labelledby="terminal-title">
+        <div class="pane-head">
+          <h3 id="terminal-title"><svg class="icon i-terminal" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> ترمینال</h3>
+          <button type="button" id="clear" class="minor"><svg class="icon i-erase" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 13 10-10 8 8-10 10H8l-5-5q-1-1.5 0-3Zm5-5 8 8m-7 5h12"/></svg> پاک کردن خروجی</button>
+        </div>
+        <div id="terminal" role="region" aria-labelledby="terminal-title" tabindex="0" dir="ltr">
+          <div id="terminal-hint" aria-hidden="true"><span class="layer-mark" aria-hidden="true"></span></div>
+          <pre id="output" lang="en"></pre>
+        </div>
+        <div id="prompt" hidden>
+          <label for="stdin"><span class="sr">پاسخ به برنامه</span> <bdi dir="ltr" id="prompt-label"></bdi></label>
+          <div class="input-group">
+            <input id="stdin" aria-describedby="example-hint" type="text" dir="ltr" inputmode="text" enterkeyhint="send" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" maxlength="4096">
+            <button type="button" class="btn primary" id="send">ارسال</button>
+            <button type="button" class="btn secondary" id="eof" aria-label="EOF · پایان ورودی">EOF</button>
+          </div>
+          <div class="example-row" id="example-row" hidden>
+            <button type="button" class="fill-example" id="fill-example" hidden>
+              <span>نمونه</span><code dir="ltr" id="suggestion"></code>
+              <span id="example-hint" hidden></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+    </div>
+    <div class="lab-actions">
+      <button id="download" type="button"><svg class="icon i-download" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> دانلود کد</button>
+      <a tabindex="0" id="source" rel="noopener noreferrer">مشاهده در GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+      <button type="button" id="reset-code"><svg class="icon i-reset" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6"/></svg> بازنشانی کد</button>
+      <button type="button" id="reset-data" hidden><svg class="icon i-reset" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6"/></svg> بازنشانی داده‌ها</button>
+    </div>
+    <details class="fold drafts" id="drafts">
+      <summary><svg class="icon i-file" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H5V3Zm8 0v6h5M8 13h8m-8 4h6"/></svg> پیش‌نویس روی این دستگاه <span class="plus" aria-hidden="true"></span></summary>
+      <div class="draft-actions">
+        <button type="button" class="btn secondary" id="save">ذخیرهٔ پیش‌نویس روی این دستگاه</button>
+        <button type="button" class="btn secondary" id="restore" hidden>باز کردن پیش‌نویس</button>
+        <button type="button" class="btn secondary" id="remove" hidden>حذف پیش‌نویس</button>
+      </div>
+    </details>
+    <p id="notice" role="status"></p>
+    <details class="fold data-policy"><summary><svg class="icon i-lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> داده‌ها و محدودیت‌ها <span class="plus" aria-hidden="true"></span></summary>
+      <p id="privacy"></p>
+      <p id="tab-help" hidden>بازخوانی برگه داده را حفظ می‌کند. پس از خطا یا توقف فقط آخرین دادهٔ سالم می‌ماند. «بازنشانی داده‌ها» آن را پاک می‌کند. بازیابی برگهٔ بسته‌شده ممکن است داده را هم برگرداند. سقف ذخیره ۲۵۶ ردیف، ۶۴ کیبی‌بایت و برای هر عنوان و دسته ۱۶۰ نویسه است.</p>
+      <p>اجرای اول به دریافت مفسر و کتابخانه نیاز دارد. پایتون به شبکه، نصب بسته یا فایل‌های دستگاه دسترسی ندارد. تاریخ پیش‌فرض بر پایهٔ UTC است. زمان فعال ۱۰ ثانیه، انتظار هر پاسخ ۳ دقیقه و سقف خروجی ۲۵۶ کیبی‌بایت است.</p>
+      <p>کد و پاسخ‌ها در مرورگر می‌مانند. پیش‌نویس فقط کد را با انتخاب شما تا زمان حذف در همین مرورگر نگه می‌دارد. پاک کردن خروجی فقط ترمینال را خالی می‌کند. بازنشانی کد فایل‌های اصلی را برمی‌گرداند.</p>
+      <p class="sample">ورودی‌های نمونه <code id="sample" dir="ltr"></code></p>
+    </details>
+  </section>
+  </div>
+</main>
+<footer class="wrap footer">
+  <a tabindex="0" class="brand" dir="ltr" href="/" aria-label="AriaLayer"><img width="28" height="28" src="/assets/arialayer-mark.svg" alt="">ARIALAYER</a>
+  <nav class="foot-nav" aria-label="پیوندهای صفحهٔ اصلی"><a tabindex="0" href="/#about">دربارهٔ من</a><a tabindex="0" href="/#skills">مهارت‌ها</a><a tabindex="0" href="/#contact">ارتباط</a></nav>
+  <a tabindex="0" class="up" href="#top">بازگشت به بالا <svg class="icon i-up" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a>
+</footer>
+
+</body>
+</html>

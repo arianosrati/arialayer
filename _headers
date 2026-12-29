@@ -1,20 +1,100 @@
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-Wbw3XGEWjp2wJ7dl8fRxhkrzVabUFO1z+m9VfMFfrec=' 'sha256-UhqS0jgh6x7Ar632KXN/t+pPkD/Cq6kvlv69qTx/4sU='; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; frame-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Strict-Transport-Security: max-age=31536000
-  Cache-Control: public, max-age=0, must-revalidate
-/assets/*
-  Cache-Control: public, max-age=86400, must-revalidate
-/404.html
-  X-Robots-Tag: noindex, follow
-/en/404.html
-  X-Robots-Tag: noindex, follow
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()
+  Cache-Control: no-cache, must-revalidate
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
-/assets/motion.js
-  Cache-Control: public, max-age=0, must-revalidate
+/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' 'sha256-Jqrq4rFK1zGx6P2HX3RKQou3Ew5B4rE92tNFDas5px4='; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests
+/projects/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' 'sha256-lISehnXH84ciSMapAwhuUi0tZ8La8jdgExmVFVJqavE='; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests
+/learning/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' 'sha256-F6vXn+Yg/ngyDE2e4P5uGTjV07tBBXCrNBLJc4Pfaok='; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests
+/playground/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'self'; frame-src 'self'; upgrade-insecure-requests
+  ! Set-Cookie
+  ! Access-Control-Allow-Origin
+  ! Access-Control-Allow-Credentials
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: same-origin
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  ! Cross-Origin-Opener-Policy
+  Cross-Origin-Opener-Policy: same-origin
+  X-Robots-Tag: noindex, follow
+/404
+  X-Robots-Tag: noindex, follow
+/projects/expense-tracker/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' 'sha256-zijiME1TaVAjbUrmQngl/CQ6txizvuZgloYErUx0wys='; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests
+/en/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' 'sha256-p18RbF2eaP1YZTQyaOUCQ2N642fswpxYo843NYdRs0U='; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests
+/en/projects/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' 'sha256-vlSj2pH5XZvpb9mFZ7dpDJCkZxHCEaRjzw6/2UwuNbw='; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests
+/en/learning/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' 'sha256-IZUBlcaMh5gChq5rPahlg3DJt728/EnTQ0Iji+r2Rog='; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests
+/en/playground/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'self'; frame-src 'self'; upgrade-insecure-requests
+  ! Set-Cookie
+  ! Access-Control-Allow-Origin
+  ! Access-Control-Allow-Credentials
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: same-origin
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  ! Cross-Origin-Opener-Policy
+  Cross-Origin-Opener-Policy: same-origin
+  X-Robots-Tag: noindex, follow
+/en/404
+  X-Robots-Tag: noindex, follow
+/en/projects/expense-tracker/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self' 'sha256-ko5E5UhRVoRBjETIlcll73ND7PiqcFHyaFFeDptf7UM='; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self'; worker-src 'none'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; upgrade-insecure-requests
+/assets/ui/*
+  ! Set-Cookie
+  ! Access-Control-Allow-Origin
+  ! Access-Control-Allow-Credentials
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: same-origin
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex
+/assets/immutable/*
+  ! Set-Cookie
+  ! Access-Control-Allow-Origin
+  ! Access-Control-Allow-Credentials
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: same-origin
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex
+/sandbox/abf3d7db7edfe502e67e7a23/
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-C6Pi0x/V4XHnQ2hDwlhTAAOvyARdBANLxoRHcQyyHB4=' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; sandbox allow-scripts
+  ! Set-Cookie
+  ! Access-Control-Allow-Origin
+  ! Access-Control-Allow-Credentials
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: same-origin
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow

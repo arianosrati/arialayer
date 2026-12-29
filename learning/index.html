@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسیر یادگیری بک‌اند با پایتون | آریا نصرتی</title>
+
+<meta name="description" content="مسیر یادگیری بک‌اند با پایتون را در ۱۵ مرحله دنبال کنید. برای هر مرحله هدف، تمرین و معیار ارزیابی آورده‌ام و مهارت‌های به‌کاررفته را به نمونه‌کارها وصل کرده‌ام.">
+<meta name="author" content="Aria Nosrati">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0f11">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://arialayer.ir/learning/">
+<link rel="alternate" hreflang="fa" href="https://arialayer.ir/learning/">
+<link rel="alternate" hreflang="en" href="https://arialayer.ir/en/learning/">
+<link rel="alternate" hreflang="x-default" href="https://arialayer.ir/learning/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AriaLayer">
+<meta property="og:url" content="https://arialayer.ir/learning/">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="مسیر یادگیری بک‌اند با پایتون | آریا نصرتی">
+<meta property="og:description" content="مسیر یادگیری بک‌اند با پایتون را در ۱۵ مرحله دنبال کنید. برای هر مرحله هدف، تمرین و معیار ارزیابی آورده‌ام و مهارت‌های به‌کاررفته را به نمونه‌کارها وصل کرده‌ام.">
+<meta property="og:image" content="https://arialayer.ir/assets/arianosrati.png?v=278153fdd1cf9288">
+<meta property="og:image:secure_url" content="https://arialayer.ir/assets/arianosrati.png?v=278153fdd1cf9288">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1082">
+<meta property="og:image:height" content="1453">
+<meta property="og:image:alt" content="آریا نصرتی با عینک مشکی و لباس قهوه‌ای در خودرو">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="مسیر یادگیری بک‌اند با پایتون | آریا نصرتی">
+<meta name="twitter:description" content="مسیر یادگیری بک‌اند با پایتون را در ۱۵ مرحله دنبال کنید. برای هر مرحله هدف، تمرین و معیار ارزیابی آورده‌ام و مهارت‌های به‌کاررفته را به نمونه‌کارها وصل کرده‌ام.">
+<meta name="twitter:image" content="https://arialayer.ir/assets/arianosrati.png?v=278153fdd1cf9288">
+<meta name="twitter:image:alt" content="آریا نصرتی با عینک مشکی و لباس قهوه‌ای در خودرو">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ui/styles.cda8cdb3fcac6906ba16ae22.css" integrity="sha384-TkYyBGn1Gy5wV4F+Y/m8O0gKgA+tH8UtIo/M1KnGY2AW+84LJd4WAYXangCr/GfB" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://arialayer.ir/learning/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://arialayer.ir/"},{"@type":"ListItem","position":2,"name":"مسیر یادگیری","item":"https://arialayer.ir/learning/"}]},{"@type":"ItemList","@id":"https://arialayer.ir/learning/#list","name":"مسیر یادگیری بک‌اند با پایتون | آریا نصرتی","numberOfItems":15,"itemListElement":[{"@type":"ListItem","position":1,"name":"پایتون پایه و حل مسئله","url":"https://arialayer.ir/learning/#stage-01"},{"@type":"ListItem","position":2,"name":"پایتون پیشرفته و کدنویسی ساختاریافته","url":"https://arialayer.ir/learning/#stage-02"},{"@type":"ListItem","position":3,"name":"ابزار توسعه، Git و مبانی وب","url":"https://arialayer.ir/learning/#stage-03"},{"@type":"ListItem","position":4,"name":"Django مقدماتی","url":"https://arialayer.ir/learning/#stage-04"},{"@type":"ListItem","position":5,"name":"SQL، PostgreSQL و طراحی دیتابیس","url":"https://arialayer.ir/learning/#stage-05"},{"@type":"ListItem","position":6,"name":"Django ORM و تکمیل مدل داده","url":"https://arialayer.ir/learning/#stage-06"},{"@type":"ListItem","position":7,"name":"Django REST Framework و مبانی API","url":"https://arialayer.ir/learning/#stage-07"},{"@type":"ListItem","position":8,"name":"احراز هویت، مجوز و امنیت","url":"https://arialayer.ir/learning/#stage-08"},{"@type":"ListItem","position":9,"name":"قابلیت‌های واقعی API و معماری","url":"https://arialayer.ir/learning/#stage-09"},{"@type":"ListItem","position":10,"name":"تست‌نویسی و کنترل کیفیت","url":"https://arialayer.ir/learning/#stage-10"},{"@type":"ListItem","position":11,"name":"Docker، Compose و تنظیمات محیط","url":"https://arialayer.ir/learning/#stage-11"},{"@type":"ListItem","position":12,"name":"Linux، استقرار و HTTPS","url":"https://arialayer.ir/learning/#stage-12"},{"@type":"ListItem","position":13,"name":"CI و آماده‌سازی نسخه حرفه‌ای","url":"https://arialayer.ir/learning/#stage-13"},{"@type":"ListItem","position":14,"name":"پروژه دوم و تمرین استقلال","url":"https://arialayer.ir/learning/#stage-14"},{"@type":"ListItem","position":15,"name":"آمادگی شغلی و تثبیت مهارت","url":"https://arialayer.ir/learning/#stage-15"}]},{"@type":"CollectionPage","@id":"https://arialayer.ir/learning/#page","url":"https://arialayer.ir/learning/","name":"مسیر یادگیری بک‌اند با پایتون | آریا نصرتی","description":"مسیر یادگیری بک‌اند با پایتون را در ۱۵ مرحله دنبال کنید. برای هر مرحله هدف، تمرین و معیار ارزیابی آورده‌ام و مهارت‌های به‌کاررفته را به نمونه‌کارها وصل کرده‌ام.","inLanguage":"fa","isPartOf":{"@id":"https://arialayer.ir/#website"},"breadcrumb":{"@id":"https://arialayer.ir/learning/#breadcrumbs"},"mainEntity":{"@id":"https://arialayer.ir/learning/#list"}}]}</script>
+<script defer src="/assets/ui/motion.b7779dc9c74f28cf1422c5fe.js" integrity="sha384-a/Ulc+bK9ZSlg9dGsur3gyzxszrKEUpKxvfHLeMMub9LbCr8jLKN+p6P9MW9XodD" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-learning">
+<a tabindex="0" class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header id="top" class="masthead"><div class="wrap header">
+  <a tabindex="0" class="brand" dir="ltr" href="/"><img src="/assets/arialayer-mark.svg" width="42" height="42" alt=""><span>ARIA<span>LAYER</span></span></a>
+  <button id="nav-toggle" class="menu-control" type="button" aria-controls="primary-nav" aria-expanded="false" hidden><span>فهرست</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
+  <a tabindex="0" class="menu-control menu-link" href="#primary-nav"><span>فهرست</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></a>
+  <nav id="primary-nav" tabindex="-1" aria-label="منوی اصلی">
+    <a tabindex="0" href="/projects/">پروژه‌ها</a>
+<a tabindex="0" href="/learning/" aria-current="page">مسیر یادگیری</a>
+<a tabindex="0" href="/#about">دربارهٔ من</a>
+<a tabindex="0" href="/#skills" class="nav-skills">مهارت‌ها</a>
+<a tabindex="0" href="/#contact">ارتباط</a>
+<a tabindex="0" href="/playground/" class="nav-lab"><svg class="icon i-code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>محیط اجرای کد</a>
+
+  </nav>
+  <a tabindex="0" id="language" class="language" lang="en" hreflang="en" dir="ltr" href="/en/learning/"><svg class="icon i-globe" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M3 12h18M12 2.7c4.8 4.5 4.8 14.1 0 18.6-4.8-4.5-4.8-14.1 0-18.6Z"/></svg>English</a>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap"><nav class="crumbs" aria-label="مسیر صفحه"><ol><li><a tabindex="0" href="/">خانه</a></li><li><span aria-current="page">مسیر یادگیری</span></li></ol></nav>
+  <header class="page-intro learning-intro banner">
+    <svg class="contours" aria-hidden="true" focusable="false" viewBox="0 0 440 174" fill="none">
+      <defs><linearGradient id="filament" x1="72" y1="0" x2="240" y2="171" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#177177" stop-opacity=".2"/><stop offset=".48" stop-color="#58d5d7"/><stop offset="1" stop-color="#24818b" stop-opacity=".09"/>
+      </linearGradient></defs>
+      <g stroke="url(#filament)" stroke-width="1"><path opacity="0.34" d="M28 -6V111q0 34 34 34H446"/><path opacity="0.39" d="M36 -6V104q0 33 33 33H446"/><path opacity="0.43" d="M44 -6V97q0 32 32 32H446"/><path opacity="0.48" d="M52 -6V90q0 31 31 31H446"/><path opacity="0.52" d="M60 -6V83q0 30 30 30H446"/><path opacity="0.57" d="M68 -6V76q0 29 29 29H446"/><path opacity="0.62" d="M76 -6V69q0 28 28 28H446"/><path opacity="0.66" d="M84 -6V62q0 27 27 27H446"/><path opacity="0.71" d="M92 -6V55q0 26 26 26H446"/><path opacity="0.75" d="M100 -6V48q0 25 25 25H446"/><path opacity="0.80" d="M108 -6V41q0 24 24 24H446"/></g>
+      <path d="M124 12v16q0 21 21 21h117" stroke="#55edeb" stroke-width="1.5" opacity=".8"/>
+      <rect x="134" y="12" width="10" height="10" rx="1.6" fill="#56fafa"/>
+    </svg>
+    <h1>مسیر یادگیری بک‌اند</h1>
+    <p class="intro">مسیرم را در ۱۵ مرحله و ۴ ایستگاه مرور می‌کنم. هر مرحله را باز کنید تا هدف، تمرین و نمونه‌کارهایش را ببینید.</p>
+  </header>
+  <div class="road-tools">
+    <details class="personal destinations">
+      <summary>ایستگاه‌ها<span class="plus" aria-hidden="true"></span></summary>
+      <nav class="jumps" aria-label="ایستگاه‌ها">
+        <a tabindex="0" href="#stage-03"><span class="index">مرحلهٔ ۰۳</span> <span>پایتون و ابزار توسعه</span><svg class="icon i-down" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a tabindex="0" href="#stage-06"><span class="index">مرحلهٔ ۰۶</span> <span>وب‌اپ و پایگاه داده</span><svg class="icon i-down" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a tabindex="0" href="#stage-10"><span class="index">مرحلهٔ ۱۰</span> <span><bdi dir="ltr">API</bdi> امن و آزموده</span><svg class="icon i-down" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a tabindex="0" href="#stage-15"><span class="index">مرحلهٔ ۱۵</span> <span>استقرار، دو نمونه‌کار و ارزیابی عملی</span><svg class="icon i-down" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </nav>
+    </details>
+    <details class="personal legend"><summary>معنی وضعیت‌ها<span class="plus" aria-hidden="true"></span></summary>
+      <p>«آموخته‌ام» یعنی این مبحث را مطالعه کرده‌ام. «در عمل استفاده کرده‌ام» یعنی برای بخشی از آن نمونه‌کار دارم. تکمیل هر مرحله به ارزیابی جداگانه نیاز دارد.</p>
+    </details>
+  </div>
+  <section class="roadmap" aria-labelledby="stages-title">
+    <div class="row heading"><h2 class="section-title" id="stages-title"><span class="layer-mark" aria-hidden="true"></span>مراحل و معیارها</h2>
+      <button type="button" class="btn secondary" id="expand-all" hidden>باز کردن همه</button>
+    </div>
+    <ol><li>
+    <details class="stage" id="stage-01">
+      <summary><span class="index">۰۱</span><span class="stage-name">پایتون پایه و حل مسئله</span>
+        <span class="badges"><span class="badge learned">آموخته‌ام</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">پایتون پایه و حل مسئله</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>مسئله را به تابع‌های کوچک تقسیم کنم و دادهٔ ورودی را پیش از استفاده بررسی کنم.</dd></div><div><dt>خروجی عملی</dt><dd>ابزار خط فرمانی که رکوردها را با فهرست و دیکشنری ثبت، نمایش، جست‌وجو و حذف کند.</dd></div><div><dt>معیار عبور</dt><dd>۸ مسئله از ۱۰ مسئلهٔ تازه را بدون کپی حل کنم و دلیل انتخاب ساختار داده را توضیح بدهم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span><bdi dir="ltr">Python</bdi></span><span class="badges"><span class="badge learned">آموخته‌ام</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li><li><span>تابع و ساختار داده</span><span class="badges"><span class="badge learned">آموخته‌ام</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li></ul>
+          <h4>شواهد عملی</h4><ul class="proof-list">
+          <li><p>در نسخهٔ اول، تابع‌های جدا روی یک فهرست از دیکشنری‌ها کار می‌کنند.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v1">برنامهٔ تک‌فایلی <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/projects/expense-tracker/#version-v1"><bdi dir="ltr">Expense Tracker · V1</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-01">پیوند این مرحله <span dir="ltr">#۰۱</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-02">
+      <summary><span class="index">۰۲</span><span class="stage-name">پایتون پیشرفته و کدنویسی ساختاریافته</span>
+        <span class="badges"><span class="badge learned">آموخته‌ام</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">پایتون پیشرفته و کدنویسی ساختاریافته</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>مرز بین منو، منطق برنامه و ذخیره‌سازی را روشن کنم تا تغییر یکی، بقیه را به هم نریزد.</dd></div><div><dt>خروجی عملی</dt><dd>نسخه‌ای چندفایلی از برنامه با کلاس‌ها، ذخیره در <bdi dir="ltr">JSON</bdi>، رسیدگی به خطا و دکوراتور ثبت عملیات.</dd></div><div><dt>معیار عبور</dt><dd>یک کلاس و دکوراتور ساده را مستقل بنویسم، خطای فایل را مدیریت کنم و برنامه را در محیط مجازی اجرا کنم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>کلاس و ماژول</span><span class="badges"><span class="badge learned">آموخته‌ام</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li><li><span><bdi dir="ltr">JSON</bdi></span><span class="badges"><span class="badge learned">آموخته‌ام</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li><li><span>خطا و دکوراتور</span><span class="badges"><span class="badge learned">آموخته‌ام</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li></ul>
+          <h4>شواهد عملی</h4><ul class="proof-list">
+          <li><p>در نسخهٔ دوم، کلاس هزینه، اعتبارسنجی، ذخیرهٔ <bdi dir="ltr">JSON</bdi> و دکوراتور ثبت عملیات در فایل‌های جدا قرار دارند.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v2">ماژول‌های نسخهٔ دوم <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-02">پیوند این مرحله <span dir="ltr">#۰۲</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-03">
+      <summary><span class="index">۰۳</span><span class="stage-name">ابزار توسعه، <bdi dir="ltr">Git</bdi> و مبانی وب</span>
+        <span class="badges"><span class="badge learned">آموخته‌ام</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">ابزار توسعه، <bdi dir="ltr">Git</bdi> و مبانی وب</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>تغییرات پروژه را در خط فرمان دنبال کنم و مسیر یک درخواست وب تا پاسخ را بشناسم.</dd></div><div><dt>خروجی عملی</dt><dd>مخزن پایتون با راهنمای اجرا و مجموعهٔ درخواست‌های <bdi dir="ltr">GET</bdi> و <bdi dir="ltr">POST</bdi> در <bdi dir="ltr">Postman</bdi> با توضیح کدهای وضعیت.</dd></div><div><dt>معیار عبور</dt><dd>مخزن را از صفر بسازم، تغییرات را ثبت کنم و سرآیند، بدنه و وضعیت پاسخ را توضیح بدهم. تمرین شاخه‌ها و حل تعارض هم باید قابل بررسی باشد.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span><bdi dir="ltr">HTTP</bdi></span><span class="badges"><span class="badge learned">آموخته‌ام</span></span></li><li><span><bdi dir="ltr">REST</bdi></span><span class="badges"><span class="badge learned">آموخته‌ام</span></span></li><li><span><bdi dir="ltr">Postman</bdi></span><span class="badges"><span class="badge learned">آموخته‌ام</span></span></li><li><span>خط فرمان</span><span class="badges"><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li><li><span><bdi dir="ltr">Git</bdi></span><span class="badges"><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li><li><span><bdi dir="ltr">GitHub</bdi></span><span class="badges"><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li><li><span>مستندات دوزبانه</span><span class="badges"><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li></ul>
+          <h4>شواهد عملی</h4><ul class="proof-list">
+          <li><p>در نسخهٔ اول، تابع‌های جدا روی یک فهرست از دیکشنری‌ها کار می‌کنند.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v1">برنامهٔ تک‌فایلی <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/projects/expense-tracker/#version-v1"><bdi dir="ltr">Expense Tracker · V1</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li><li><p>تاریخچهٔ تغییرات، قواعد نادیده‌گرفتن فایل‌ها و راهنمای اجرای دوزبانه را در مخزن منتشر کرده‌ام.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e">مخزن و راهنمای پروژه <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/projects/expense-tracker/#version-v1"><bdi dir="ltr">Expense Tracker · V1</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li><li><p>هر دو پیاده‌سازی را همراه با راهنمای اجرا در یک انتشار برچسب‌دار قرار دادم.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/releases/tag/v1.0.0">انتشار نسخه <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-03">پیوند این مرحله <span dir="ltr">#۰۳</span></a>
+        </div>
+      </div>
+    </details>
+    <p class="checkpoint"><span>ایستگاه ۰۱</span><span>پایتون و ابزار توسعه</span></p>
+  </li><li>
+    <details class="stage" id="stage-04">
+      <summary><span class="index">۰۴</span><span class="stage-name"><bdi dir="ltr">Django</bdi> مقدماتی</span>
+        <span class="badges"><span class="badge planned">در برنامه</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr"><bdi dir="ltr">Django</bdi> مقدماتی</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>مسیر درخواست را از نشانی تا نما و قالب در الگوی <bdi dir="ltr">MVT</bdi> دنبال کنم.</dd></div><div><dt>خروجی عملی</dt><dd>یک برنامهٔ یادداشت با فهرست، جزئیات، فرم و پنل مدیریت، همراه با آزمون ورودی نادرست.</dd></div><div><dt>معیار عبور</dt><dd>بدون کپی، اپ تازه، مسیر، نما، مدل و اولین <bdi dir="ltr">migration</bdi> را بسازم و چرخهٔ درخواست و پاسخ را شرح بدهم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span><bdi dir="ltr">Django</bdi></span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-04">پیوند این مرحله <span dir="ltr">#۰۴</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-05">
+      <summary><span class="index">۰۵</span><span class="stage-name"><bdi dir="ltr">SQL</bdi>، <bdi dir="ltr">PostgreSQL</bdi> و طراحی دیتابیس</span>
+        <span class="badges"><span class="badge planned">در برنامه</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr"><bdi dir="ltr">SQL</bdi>، <bdi dir="ltr">PostgreSQL</bdi> و طراحی دیتابیس</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>قبل از تکیه بر <bdi dir="ltr">ORM</bdi>، رابطهٔ جدول‌ها و هزینهٔ خواندن داده را با <bdi dir="ltr">SQL</bdi> بررسی کنم.</dd></div><div><dt>خروجی عملی</dt><dd>نمودار <bdi dir="ltr">ERD</bdi> برای کاربر، پروژه، عضویت و وظیفه با فایل <bdi dir="ltr">SQL</bdi>، قیدها، <bdi dir="ltr">JOIN</bdi> و نمونهٔ تراکنش.</dd></div><div><dt>معیار عبور</dt><dd>دست‌کم ۲۰ پرس‌وجوی معنادار را مستقل بنویسم و رابطه‌ها، بازگرداندن تراکنش و اثر ایندکس را توضیح بدهم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span><bdi dir="ltr">SQL</bdi> و <bdi dir="ltr">PostgreSQL</bdi></span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-05">پیوند این مرحله <span dir="ltr">#۰۵</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-06">
+      <summary><span class="index">۰۶</span><span class="stage-name"><bdi dir="ltr">Django</bdi> <bdi dir="ltr">ORM</bdi> و تکمیل مدل داده</span>
+        <span class="badges"><span class="badge planned">در برنامه</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr"><bdi dir="ltr">Django</bdi> <bdi dir="ltr">ORM</bdi> و تکمیل مدل داده</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>طرح پایگاه داده را به مدل‌های مرتبط تبدیل کنم و تعداد پرس‌وجوهای اضافه را کاهش بدهم.</dd></div><div><dt>خروجی عملی</dt><dd>برای سامانهٔ آیندهٔ مدیریت پروژه، مدل‌های <bdi dir="ltr">User</bdi>، <bdi dir="ltr">Project</bdi>، <bdi dir="ltr">Membership</bdi>، <bdi dir="ltr">Task</bdi> و <bdi dir="ltr">Comment</bdi> را با <bdi dir="ltr">migration</bdi> و دادهٔ نمونه آماده کنم.</dd></div><div><dt>معیار عبور</dt><dd>از روی <bdi dir="ltr">ERD</bdi> مدل بسازم، تغییر ساختار را بدون از دست رفتن داده اعمال کنم و رابطهٔ <bdi dir="ltr">JOIN</bdi> و <bdi dir="ltr">ORM</bdi> را توضیح بدهم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span><bdi dir="ltr">Django</bdi> <bdi dir="ltr">ORM</bdi></span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-06">پیوند این مرحله <span dir="ltr">#۰۶</span></a>
+        </div>
+      </div>
+    </details>
+    <p class="checkpoint"><span>ایستگاه ۰۲</span><span>وب‌اپ و پایگاه داده</span></p>
+  </li><li>
+    <details class="stage" id="stage-07">
+      <summary><span class="index">۰۷</span><span class="stage-name"><bdi dir="ltr">Django</bdi> <bdi dir="ltr">REST</bdi> <bdi dir="ltr">Framework</bdi> و مبانی <bdi dir="ltr">API</bdi></span>
+        <span class="badges"><span class="badge planned">در برنامه</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr"><bdi dir="ltr">Django</bdi> <bdi dir="ltr">REST</bdi> <bdi dir="ltr">Framework</bdi> و مبانی <bdi dir="ltr">API</bdi></h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>برای پروژه و وظیفه، ورودی معتبر و پاسخ قابل پیش‌بینی تعریف کنم.</dd></div><div><dt>خروجی عملی</dt><dd>مسیرهای فهرست، جزئیات، ایجاد، ویرایش و حذف، همراه با <bdi dir="ltr">serializer</bdi> و قرارداد <bdi dir="ltr">OpenAPI</bdi>.</dd></div><div><dt>معیار عبور</dt><dd>ورودی نامعتبر پاسخ ۴۰۰ بگیرد، دادهٔ معتبر ذخیره شود و کدهای وضعیت با قرارداد قابل بررسی باشند.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span><bdi dir="ltr">DRF</bdi></span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-07">پیوند این مرحله <span dir="ltr">#۰۷</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-08">
+      <summary><span class="index">۰۸</span><span class="stage-name">احراز هویت، مجوز و امنیت</span>
+        <span class="badges"><span class="badge planned">در برنامه</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">احراز هویت، مجوز و امنیت</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>هویت کاربر را از اجازهٔ او برای دیدن یا تغییر یک رکورد جدا کنم.</dd></div><div><dt>خروجی عملی</dt><dd>ثبت‌نام و ورود امن، نقش مالک و عضو و محدودیت خواندن و تغییر پروژه و وظیفه.</dd></div><div><dt>معیار عبور</dt><dd>با دو حساب و کاربر ناشناس ثابت کنم دادهٔ خصوصی دیگری دیده یا ویرایش نمی‌شود. دسترسی مستقیم با شناسه و انقضای اعتبار را هم آزمون کنم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>مجوزهای دسترسی</span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-08">پیوند این مرحله <span dir="ltr">#۰۸</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-09">
+      <summary><span class="index">۰۹</span><span class="stage-name">قابلیت‌های واقعی <bdi dir="ltr">API</bdi> و معماری</span>
+        <span class="badges"><span class="badge planned">در برنامه</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">قابلیت‌های واقعی <bdi dir="ltr">API</bdi> و معماری</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>رفتار برنامه را با فهرست طولانی، خطای واقعی و قواعد عضویت بررسی کنم.</dd></div><div><dt>خروجی عملی</dt><dd>جست‌وجو، فیلتر، مرتب‌سازی و صفحه‌بندی وظایف با قواعد دامنه، پاسخ خطای یکسان و ثبت رخداد بدون دادهٔ حساس.</dd></div><div><dt>معیار عبور</dt><dd>روی فهرست بزرگ فقط رکوردهای مجاز را صفحه‌بندی کنم، تعداد پرس‌وجوها را بسنجم و از روی گزارش رخداد علت یک خطا را پیدا کنم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>قواعد دامنه</span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-09">پیوند این مرحله <span dir="ltr">#۰۹</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-10">
+      <summary><span class="index">۱۰</span><span class="stage-name">تست‌نویسی و کنترل کیفیت</span>
+        <span class="badges"><span class="badge planned">در برنامه</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">تست‌نویسی و کنترل کیفیت</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>برای منطق، اعتبارسنجی و مجوزها آزمون بازگشت‌پذیر بنویسم.</dd></div><div><dt>خروجی عملی</dt><dd>حداقل ۲۰ آزمون مستقل برای مسیرهای موفق، ورودی نامعتبر و دسترسی غیرمجاز در <bdi dir="ltr">API</bdi> آینده.</dd></div><div><dt>معیار عبور</dt><dd>با یک فرمان همهٔ آزمون‌ها روی دادهٔ جدا اجرا شوند و با خراب‌کردن عمدی یک قاعده، آزمون مرتبط شکست بخورد.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>آزمون واحد پایتون</span><span class="badges"><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li><li><span>آزمون <bdi dir="ltr">API</bdi> و مجوزها</span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          <h4>شواهد عملی</h4><ul class="proof-list">
+          <li><p>۲۳ آزمون واحد پایتون برای عملیات، گزارش و ذخیره‌سازی دارم. این آزمون‌ها رفتار یک <bdi dir="ltr">API</bdi> را پوشش نمی‌دهند.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v2/tests">آزمون‌های <bdi dir="ltr">V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-10">پیوند این مرحله <span dir="ltr">#۱۰</span></a>
+        </div>
+      </div>
+    </details>
+    <p class="checkpoint"><span>ایستگاه ۰۳</span><span><bdi dir="ltr">API</bdi> امن و آزموده</span></p>
+  </li><li>
+    <details class="stage" id="stage-11">
+      <summary><span class="index">۱۱</span><span class="stage-name"><bdi dir="ltr">Docker</bdi>، <bdi dir="ltr">Compose</bdi> و تنظیمات محیط</span>
+        <span class="badges"><span class="badge planned">در برنامه</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr"><bdi dir="ltr">Docker</bdi>، <bdi dir="ltr">Compose</bdi> و تنظیمات محیط</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>وب‌اپ و پایگاه داده را در محیط تازه با همان تنظیمات قابل تکرار بالا بیاورم.</dd></div><div><dt>خروجی عملی</dt><dd>فایل‌های <bdi dir="ltr">Docker</bdi> و <bdi dir="ltr">Compose</bdi> برای وب و <bdi dir="ltr">PostgreSQL</bdi>، فضای ماندگار، بررسی سلامت و نمونهٔ تنظیمات بدون رمز.</dd></div><div><dt>معیار عبور</dt><dd>روی محیطی تمیز از روی راهنما سرویس را اجرا کنم و بعد از راه‌اندازی دوباره، داده‌ها باقی بمانند.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span><bdi dir="ltr">Docker</bdi> <bdi dir="ltr">Compose</bdi></span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-11">پیوند این مرحله <span dir="ltr">#۱۱</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-12">
+      <summary><span class="index">۱۲</span><span class="stage-name"><bdi dir="ltr">Linux</bdi>، استقرار و <bdi dir="ltr">HTTPS</bdi></span>
+        <span class="badges"><span class="badge planned">در برنامه</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr"><bdi dir="ltr">Linux</bdi>، استقرار و <bdi dir="ltr">HTTPS</bdi></h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>بتوانم سرویس پایتون را به‌صورت امن اجرا، پایش و در صورت خرابی بازیابی کنم.</dd></div><div><dt>خروجی عملی</dt><dd>یک <bdi dir="ltr">API</bdi> روی <bdi dir="ltr">HTTPS</bdi> با مستندات قابل مشاهده و راهنمای پشتیبان‌گیری و بازیابی.</dd></div><div><dt>معیار عبور</dt><dd>سرویس بدون سرور توسعه و با <bdi dir="ltr">DEBUG</bdi> خاموش در دسترس باشد. گزارش‌ها را بخوانم، سرویس را دوباره راه بیندازم و نسخهٔ پشتیبان را در محیط آزمایش بازگردانم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>میزبانی استاتیک و <bdi dir="ltr">HTTPS</bdi></span><span class="badges"><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li><li><span>ادارهٔ سرویس روی <bdi dir="ltr">Linux</bdi></span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          <h4>شواهد عملی</h4><ul class="proof-list">
+          <li><p>این سایت استاتیک را روی <bdi dir="ltr">Cloudflare</bdi> <bdi dir="ltr">Pages</bdi> منتشر کرده‌ام. درخواست‌های <bdi dir="ltr">HTTP</bdi> صفحه‌های اصلی فارسی و انگلیسی به <bdi dir="ltr">HTTPS</bdi> هدایت می‌شوند.</p><a tabindex="0" href="/">سایت شخصی من <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              </li></ul>
+          <a tabindex="0" class="permalink" href="#stage-12">پیوند این مرحله <span dir="ltr">#۱۲</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-13">
+      <summary><span class="index">۱۳</span><span class="stage-name"><bdi dir="ltr">CI</bdi> و آماده‌سازی نسخه حرفه‌ای</span>
+        <span class="badges"><span class="badge planned">در برنامه</span><span class="badge applied">در عمل استفاده کرده‌ام</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr"><bdi dir="ltr">CI</bdi> و آماده‌سازی نسخه حرفه‌ای</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>تغییر معیوب را پیش از انتشار پیدا کنم و راه‌اندازی پروژه را قابل تکرار نگه دارم.</dd></div><div><dt>خروجی عملی</dt><dd>مخزن با آزمون و بررسی کد در <bdi dir="ltr">CI</bdi>، راهنمای اجرا، <bdi dir="ltr">ERD</bdi>، نمونهٔ درخواست و مستندات نسخه.</dd></div><div><dt>معیار عبور</dt><dd>فرد دیگری بدون توضیح شفاهی <bdi dir="ltr">API</bdi> را اجرا و آزمایش کند و یک تغییر معیوب در <bdi dir="ltr">CI</bdi> رد شود.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span><bdi dir="ltr">GitHub</bdi> <bdi dir="ltr">Actions</bdi></span><span class="badges"><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li><li><span>انتشار نسخه و مستندسازی</span><span class="badges"><span class="badge applied">در عمل استفاده کرده‌ام</span></span></li></ul>
+          <h4>شواهد عملی</h4><ul class="proof-list">
+          <li><p>در اجرای ثبت‌شده، آزمون‌ها با پایتون ۳٫۱۰ و ۳٫۱۴ روی ویندوز و اوبونتو موفق بودند.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/actions/runs/49097686661">اجرای ثبت‌شدهٔ <bdi dir="ltr">CI</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li><li><p>هر دو پیاده‌سازی را همراه با راهنمای اجرا در یک انتشار برچسب‌دار قرار دادم.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/releases/tag/v1.0.0">انتشار نسخه <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-13">پیوند این مرحله <span dir="ltr">#۱۳</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-14">
+      <summary><span class="index">۱۴</span><span class="stage-name">پروژه دوم و تمرین استقلال</span>
+        <span class="badges"><span class="badge planned">در برنامه</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">پروژه دوم و تمرین استقلال</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>آنچه یاد گرفته‌ام را برای مسئله‌ای متفاوت، مثل جلوگیری از رزرو هم‌زمان یک نوبت، به کار ببرم.</dd></div><div><dt>خروجی عملی</dt><dd>یک پروژهٔ کوچک مستقل با قاعدهٔ واقعی، آزمون‌های شکست، مستندات و روش اجرای مشخص.</dd></div><div><dt>معیار عبور</dt><dd>با تکیه بر مستندات یک قابلیت تازه بسازم و دلیل تصمیم فنی و رفتار سیستم هنگام شکست را توضیح بدهم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>طراحی مستقل</span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-14">پیوند این مرحله <span dir="ltr">#۱۴</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-15">
+      <summary><span class="index">۱۵</span><span class="stage-name">آمادگی شغلی و تثبیت مهارت</span>
+        <span class="badges"><span class="badge planned">در برنامه</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">آمادگی شغلی و تثبیت مهارت</h3>
+        <dl class="goal"><div><dt>هدفم</dt><dd>بتوانم طراحی، خطاها و محدودیت‌های کارم را با مثال واقعی توضیح بدهم.</dd></div><div><dt>خروجی عملی</dt><dd>دو پروژهٔ متفاوت، رزومهٔ کوتاه، یادداشت تصمیم‌های فنی، تمرین زمان‌دار پایتون و <bdi dir="ltr">SQL</bdi> و در صورت امکان یک نمونهٔ آنلاین.</dd></div><div><dt>معیار عبور</dt><dd>از روی نیازمندی، یک مسیر <bdi dir="ltr">API</bdi> با مدل و مجوز لازم اضافه کنم، سه حالت موفق، نامعتبر و غیرمجاز را بیازمایم، راهنما را به‌روز کنم و کد را مستقل توضیح بدهم.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>ارزیابی عملی</span><span class="badges"><span class="badge planned">در برنامه</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-15">پیوند این مرحله <span dir="ltr">#۱۵</span></a>
+        </div>
+      </div>
+    </details>
+    <p class="checkpoint"><span>ایستگاه ۰۴</span><span>استقرار، دو نمونه‌کار و ارزیابی عملی</span></p>
+  </li></ol>
+  </section>
+  <section class="section compact split next-steps">
+    <div><h2>پروژهٔ بعدی در برنامه‌ام</h2>
+      <p>می‌خواهم برای مدیریت پروژه‌ها و وظیفه‌ها یک API بسازم. قرار است فقط مالک بتواند اعضا را تغییر دهد و هر وظیفه به یک عضو همان پروژه واگذار شود.</p>
+    </div>
+    <div><h2>بعد از مسیر اصلی</h2>
+      <p>بعد از ساخت و استقرار مستقل با Django و DRF، بسته به نیاز پروژه می‌توانم FastAPI، Pydantic، SQLAlchemy و Alembic را هم بررسی کنم.</p>
+      <a tabindex="0" class="line-link" href="/projects/">پروژه‌ها <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="wrap footer">
+  <a tabindex="0" class="brand" dir="ltr" href="/" aria-label="AriaLayer"><img width="28" height="28" src="/assets/arialayer-mark.svg" alt="">ARIALAYER</a>
+  <nav class="foot-nav" aria-label="پیوندهای صفحهٔ اصلی"><a tabindex="0" href="/#about">دربارهٔ من</a><a tabindex="0" href="/#skills">مهارت‌ها</a><a tabindex="0" href="/#contact">ارتباط</a></nav>
+  <a tabindex="0" class="up" href="#top">بازگشت به بالا <svg class="icon i-up" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a>
+</footer>
+
+</body>
+</html>

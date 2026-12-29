@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Backend Learning Journey with Python | Aria Nosrati</title>
+
+<meta name="description" content="Follow my 15-stage backend learning plan, from Python to Django and API testing. See the goals, exercises and criteria for each stage, with links to my work.">
+<meta name="author" content="Aria Nosrati">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0f11">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://arialayer.ir/en/learning/">
+<link rel="alternate" hreflang="fa" href="https://arialayer.ir/learning/">
+<link rel="alternate" hreflang="en" href="https://arialayer.ir/en/learning/">
+<link rel="alternate" hreflang="x-default" href="https://arialayer.ir/learning/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AriaLayer">
+<meta property="og:url" content="https://arialayer.ir/en/learning/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:title" content="My Backend Learning Journey with Python | Aria Nosrati">
+<meta property="og:description" content="Follow my 15-stage backend learning plan, from Python to Django and API testing. See the goals, exercises and criteria for each stage, with links to my work.">
+<meta property="og:image" content="https://arialayer.ir/assets/arianosrati.png?v=278153fdd1cf9288">
+<meta property="og:image:secure_url" content="https://arialayer.ir/assets/arianosrati.png?v=278153fdd1cf9288">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1082">
+<meta property="og:image:height" content="1453">
+<meta property="og:image:alt" content="Aria Nosrati wearing black-framed glasses and a brown quarter-zip in a car">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="My Backend Learning Journey with Python | Aria Nosrati">
+<meta name="twitter:description" content="Follow my 15-stage backend learning plan, from Python to Django and API testing. See the goals, exercises and criteria for each stage, with links to my work.">
+<meta name="twitter:image" content="https://arialayer.ir/assets/arianosrati.png?v=278153fdd1cf9288">
+<meta name="twitter:image:alt" content="Aria Nosrati wearing black-framed glasses and a brown quarter-zip in a car">
+
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ui/styles.cda8cdb3fcac6906ba16ae22.css" integrity="sha384-TkYyBGn1Gy5wV4F+Y/m8O0gKgA+tH8UtIo/M1KnGY2AW+84LJd4WAYXangCr/GfB" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://arialayer.ir/en/learning/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arialayer.ir/en/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://arialayer.ir/en/learning/"}]},{"@type":"ItemList","@id":"https://arialayer.ir/en/learning/#list","name":"My Backend Learning Journey with Python | Aria Nosrati","numberOfItems":15,"itemListElement":[{"@type":"ListItem","position":1,"name":"Python Fundamentals and Problem Solving","url":"https://arialayer.ir/en/learning/#stage-01"},{"@type":"ListItem","position":2,"name":"Advanced Python and Structured Programming","url":"https://arialayer.ir/en/learning/#stage-02"},{"@type":"ListItem","position":3,"name":"Development Tools, Git and Web Fundamentals","url":"https://arialayer.ir/en/learning/#stage-03"},{"@type":"ListItem","position":4,"name":"Django Fundamentals","url":"https://arialayer.ir/en/learning/#stage-04"},{"@type":"ListItem","position":5,"name":"SQL, PostgreSQL and Database Design","url":"https://arialayer.ir/en/learning/#stage-05"},{"@type":"ListItem","position":6,"name":"Django ORM and Data Modeling","url":"https://arialayer.ir/en/learning/#stage-06"},{"@type":"ListItem","position":7,"name":"DRF and API Fundamentals","url":"https://arialayer.ir/en/learning/#stage-07"},{"@type":"ListItem","position":8,"name":"Authentication, Authorization and Security","url":"https://arialayer.ir/en/learning/#stage-08"},{"@type":"ListItem","position":9,"name":"Practical API Features and Architecture","url":"https://arialayer.ir/en/learning/#stage-09"},{"@type":"ListItem","position":10,"name":"Testing and Quality Assurance","url":"https://arialayer.ir/en/learning/#stage-10"},{"@type":"ListItem","position":11,"name":"Docker, Compose and Environment Configuration","url":"https://arialayer.ir/en/learning/#stage-11"},{"@type":"ListItem","position":12,"name":"Linux, Deployment and HTTPS","url":"https://arialayer.ir/en/learning/#stage-12"},{"@type":"ListItem","position":13,"name":"CI and Release Preparation","url":"https://arialayer.ir/en/learning/#stage-13"},{"@type":"ListItem","position":14,"name":"A Second Independent Project","url":"https://arialayer.ir/en/learning/#stage-14"},{"@type":"ListItem","position":15,"name":"Career Preparation and Skill Consolidation","url":"https://arialayer.ir/en/learning/#stage-15"}]},{"@type":"CollectionPage","@id":"https://arialayer.ir/en/learning/#page","url":"https://arialayer.ir/en/learning/","name":"My Backend Learning Journey with Python | Aria Nosrati","description":"Follow my 15-stage backend learning plan, from Python to Django and API testing. See the goals, exercises and criteria for each stage, with links to my work.","inLanguage":"en","isPartOf":{"@id":"https://arialayer.ir/#website"},"breadcrumb":{"@id":"https://arialayer.ir/en/learning/#breadcrumbs"},"mainEntity":{"@id":"https://arialayer.ir/en/learning/#list"}}]}</script>
+<script defer src="/assets/ui/motion.b7779dc9c74f28cf1422c5fe.js" integrity="sha384-a/Ulc+bK9ZSlg9dGsur3gyzxszrKEUpKxvfHLeMMub9LbCr8jLKN+p6P9MW9XodD" crossorigin="anonymous"></script>
+
+</head>
+<body class="page-learning">
+<a tabindex="0" class="skip" href="#main">Skip to content</a>
+<header id="top" class="masthead"><div class="wrap header">
+  <a tabindex="0" class="brand" dir="ltr" href="/en/"><img src="/assets/arialayer-mark.svg" width="42" height="42" alt=""><span>ARIA<span>LAYER</span></span></a>
+  <button id="nav-toggle" class="menu-control" type="button" aria-controls="primary-nav" aria-expanded="false" hidden><span>Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
+  <a tabindex="0" class="menu-control menu-link" href="#primary-nav"><span>Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></a>
+  <nav id="primary-nav" tabindex="-1" aria-label="Main navigation">
+    <a tabindex="0" href="/en/projects/">Projects</a>
+<a tabindex="0" href="/en/learning/" aria-current="page">Learning</a>
+<a tabindex="0" href="/en/#about">About</a>
+<a tabindex="0" href="/en/#skills" class="nav-skills">Skills</a>
+<a tabindex="0" href="/en/#contact">Contact</a>
+<a tabindex="0" href="/en/playground/" class="nav-lab"><svg class="icon i-code" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>Playground</a>
+
+  </nav>
+  <a tabindex="0" id="language" class="language" lang="fa" hreflang="fa" dir="rtl" href="/learning/"><svg class="icon i-globe" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M3 12h18M12 2.7c4.8 4.5 4.8 14.1 0 18.6-4.8-4.5-4.8-14.1 0-18.6Z"/></svg>فارسی</a>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumbs"><ol><li><a tabindex="0" href="/en/">Home</a></li><li><span aria-current="page">Learning</span></li></ol></nav>
+  <header class="page-intro learning-intro banner">
+    <svg class="contours" aria-hidden="true" focusable="false" viewBox="0 0 440 174" fill="none">
+      <defs><linearGradient id="filament" x1="72" y1="0" x2="240" y2="171" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#177177" stop-opacity=".2"/><stop offset=".48" stop-color="#58d5d7"/><stop offset="1" stop-color="#24818b" stop-opacity=".09"/>
+      </linearGradient></defs>
+      <g stroke="url(#filament)" stroke-width="1"><path opacity="0.34" d="M28 -6V111q0 34 34 34H446"/><path opacity="0.39" d="M36 -6V104q0 33 33 33H446"/><path opacity="0.43" d="M44 -6V97q0 32 32 32H446"/><path opacity="0.48" d="M52 -6V90q0 31 31 31H446"/><path opacity="0.52" d="M60 -6V83q0 30 30 30H446"/><path opacity="0.57" d="M68 -6V76q0 29 29 29H446"/><path opacity="0.62" d="M76 -6V69q0 28 28 28H446"/><path opacity="0.66" d="M84 -6V62q0 27 27 27H446"/><path opacity="0.71" d="M92 -6V55q0 26 26 26H446"/><path opacity="0.75" d="M100 -6V48q0 25 25 25H446"/><path opacity="0.80" d="M108 -6V41q0 24 24 24H446"/></g>
+      <path d="M124 12v16q0 21 21 21h117" stroke="#55edeb" stroke-width="1.5" opacity=".8"/>
+      <rect x="134" y="12" width="10" height="10" rx="1.6" fill="#56fafa"/>
+    </svg>
+    <h1>My backend learning journey</h1>
+    <p class="intro">My path has 15 stages and four checkpoints. Open a stage to see its goal, practical task and related work.</p>
+  </header>
+  <div class="road-tools">
+    <details class="personal destinations">
+      <summary>Checkpoints<span class="plus" aria-hidden="true"></span></summary>
+      <nav class="jumps" aria-label="Checkpoints">
+        <a tabindex="0" href="#stage-03"><span class="index">Stage 03</span> <span>Python and development tools</span><svg class="icon i-down" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a tabindex="0" href="#stage-06"><span class="index">Stage 06</span> <span>Web application and database</span><svg class="icon i-down" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a tabindex="0" href="#stage-10"><span class="index">Stage 10</span> <span>A secure, tested API</span><svg class="icon i-down" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a tabindex="0" href="#stage-15"><span class="index">Stage 15</span> <span>Deployment, two projects and a practical assessment</span><svg class="icon i-down" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </nav>
+    </details>
+    <details class="personal legend"><summary>Stage labels<span class="plus" aria-hidden="true"></span></summary>
+      <p>“Learned” means I studied the topic. “Applied” links a skill to work I can show. Completing a stage requires a separate assessment.</p>
+    </details>
+  </div>
+  <section class="roadmap" aria-labelledby="stages-title">
+    <div class="row heading"><h2 class="section-title" id="stages-title"><span class="layer-mark" aria-hidden="true"></span>Stages and criteria</h2>
+      <button type="button" class="btn secondary" id="expand-all" hidden>Expand all</button>
+    </div>
+    <ol><li>
+    <details class="stage" id="stage-01">
+      <summary><span class="index">01</span><span class="stage-name">Python Fundamentals and Problem Solving</span>
+        <span class="badges"><span class="badge learned">Learned</span><span class="badge applied">Applied</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Python Fundamentals and Problem Solving</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Break a problem into small functions and check input before using it.</dd></div><div><dt>Practical target</dt><dd>A command-line tool that adds, lists, finds and removes records using lists and dictionaries.</dd></div><div><dt>Pass criterion</dt><dd>Solve at least 8 of 10 fresh problems without copying and justify my choice of data structure.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Python</span><span class="badges"><span class="badge learned">Learned</span><span class="badge applied">Applied</span></span></li><li><span>Functions and data structures</span><span class="badges"><span class="badge learned">Learned</span><span class="badge applied">Applied</span></span></li></ul>
+          <h4>Work samples</h4><ul class="proof-list">
+          <li><p>In V1, separate functions operate on a list of dictionaries.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v1">V1 source <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/en/projects/expense-tracker/#version-v1"><bdi dir="ltr">Expense Tracker · V1</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-01">Link to this stage <span dir="ltr">#01</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-02">
+      <summary><span class="index">02</span><span class="stage-name">Advanced Python and Structured Programming</span>
+        <span class="badges"><span class="badge learned">Learned</span><span class="badge applied">Applied</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Advanced Python and Structured Programming</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Separate the menu, business logic and storage so that one can change without rewriting the others.</dd></div><div><dt>Practical target</dt><dd>A modular CLI with classes, JSON storage, error handling and an operation-logging decorator.</dd></div><div><dt>Pass criterion</dt><dd>Write a class and a decorator independently, handle a file error and run the program in a virtual environment.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Classes and modules</span><span class="badges"><span class="badge learned">Learned</span><span class="badge applied">Applied</span></span></li><li><span>JSON</span><span class="badges"><span class="badge learned">Learned</span><span class="badge applied">Applied</span></span></li><li><span>Exceptions and decorators</span><span class="badges"><span class="badge learned">Learned</span><span class="badge applied">Applied</span></span></li></ul>
+          <h4>Work samples</h4><ul class="proof-list">
+          <li><p>V2 separates the expense class, validation, JSON persistence and logging decorator into modules.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v2">V2 modules <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/en/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-02">Link to this stage <span dir="ltr">#02</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-03">
+      <summary><span class="index">03</span><span class="stage-name">Development Tools, Git and Web Fundamentals</span>
+        <span class="badges"><span class="badge learned">Learned</span><span class="badge applied">Applied</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Development Tools, Git and Web Fundamentals</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Track changes from the command line and trace a web request through to the response.</dd></div><div><dt>Practical target</dt><dd>A documented Python repository and a Postman collection with GET and POST examples and annotated status codes.</dd></div><div><dt>Pass criterion</dt><dd>Set up a repository from scratch, record a change and explain the headers, body and status of an HTTP exchange. Show how I handled a branch conflict.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>HTTP</span><span class="badges"><span class="badge learned">Learned</span></span></li><li><span>REST</span><span class="badges"><span class="badge learned">Learned</span></span></li><li><span>Postman</span><span class="badges"><span class="badge learned">Learned</span></span></li><li><span>Command line</span><span class="badges"><span class="badge applied">Applied</span></span></li><li><span>Git</span><span class="badges"><span class="badge applied">Applied</span></span></li><li><span>GitHub</span><span class="badges"><span class="badge applied">Applied</span></span></li><li><span>Bilingual documentation</span><span class="badges"><span class="badge applied">Applied</span></span></li></ul>
+          <h4>Work samples</h4><ul class="proof-list">
+          <li><p>In V1, separate functions operate on a list of dictionaries.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v1">V1 source <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/en/projects/expense-tracker/#version-v1"><bdi dir="ltr">Expense Tracker · V1</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li><li><p>I published the commit history, ignore rules and setup instructions in both languages.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e">Repository and guides <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/en/projects/expense-tracker/#version-v1"><bdi dir="ltr">Expense Tracker · V1</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li><li><p>I published both implementations with setup instructions in one tagged release.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/releases/tag/v1.0.0">Tagged release <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/en/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-03">Link to this stage <span dir="ltr">#03</span></a>
+        </div>
+      </div>
+    </details>
+    <p class="checkpoint"><span>Checkpoint 01</span><span>Python and development tools</span></p>
+  </li><li>
+    <details class="stage" id="stage-04">
+      <summary><span class="index">04</span><span class="stage-name">Django Fundamentals</span>
+        <span class="badges"><span class="badge planned">Planned</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Django Fundamentals</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Trace a request from a URL through a view to a template in Django’s MVT pattern.</dd></div><div><dt>Practical target</dt><dd>A notes app with list, detail and admin pages, a form and a test for invalid input.</dd></div><div><dt>Pass criterion</dt><dd>Build an app, route, view, model and initial migration without copying and explain the request cycle.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Django</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-04">Link to this stage <span dir="ltr">#04</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-05">
+      <summary><span class="index">05</span><span class="stage-name">SQL, PostgreSQL and Database Design</span>
+        <span class="badges"><span class="badge planned">Planned</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">SQL, PostgreSQL and Database Design</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Understand table relationships and query cost in SQL before relying on an ORM.</dd></div><div><dt>Practical target</dt><dd>An ERD for users, projects, memberships and tasks, with SQL for constraints, joins and a transaction.</dd></div><div><dt>Pass criterion</dt><dd>Write at least 20 useful queries independently. Explain the relationships, a rollback and how an index affects a query.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>SQL and PostgreSQL</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-05">Link to this stage <span dir="ltr">#05</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-06">
+      <summary><span class="index">06</span><span class="stage-name">Django ORM and Data Modeling</span>
+        <span class="badges"><span class="badge planned">Planned</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Django ORM and Data Modeling</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Turn the data model into related Django models and reduce unnecessary queries.</dd></div><div><dt>Practical target</dt><dd>Models for User, Project, Membership, Task and Comment in my planned task manager, with migrations and sample data.</dd></div><div><dt>Pass criterion</dt><dd>Build models from the ERD, migrate without losing data and relate an ORM lookup to its SQL join.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Django ORM</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-06">Link to this stage <span dir="ltr">#06</span></a>
+        </div>
+      </div>
+    </details>
+    <p class="checkpoint"><span>Checkpoint 02</span><span>Web application and database</span></p>
+  </li><li>
+    <details class="stage" id="stage-07">
+      <summary><span class="index">07</span><span class="stage-name">DRF and API Fundamentals</span>
+        <span class="badges"><span class="badge planned">Planned</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">DRF and API Fundamentals</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Specify valid inputs and predictable responses for projects and tasks.</dd></div><div><dt>Practical target</dt><dd>List, detail, create, update and delete endpoints, with serializers and an OpenAPI schema.</dd></div><div><dt>Pass criterion</dt><dd>Return 400 for invalid input, persist valid data and check the response codes against the schema.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>DRF</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-07">Link to this stage <span dir="ltr">#07</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-08">
+      <summary><span class="index">08</span><span class="stage-name">Authentication, Authorization and Security</span>
+        <span class="badges"><span class="badge planned">Planned</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Authentication, Authorization and Security</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Distinguish a user’s identity from permission to view or change a particular record.</dd></div><div><dt>Practical target</dt><dd>Sign-up and login with owner and member roles, with scoped access to projects and tasks.</dd></div><div><dt>Pass criterion</dt><dd>Use two accounts and an anonymous visitor to verify that private records stay inaccessible. Test direct ID access and expired credentials.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Access control</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-08">Link to this stage <span dir="ltr">#08</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-09">
+      <summary><span class="index">09</span><span class="stage-name">Practical API Features and Architecture</span>
+        <span class="badges"><span class="badge planned">Planned</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Practical API Features and Architecture</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Make long lists, membership rules and operational errors manageable.</dd></div><div><dt>Practical target</dt><dd>Search, filters, ordering and pagination, with domain rules, consistent errors and logs that omit sensitive data.</dd></div><div><dt>Pass criterion</dt><dd>Paginate a large list with only permitted records, check query counts and diagnose a failure from the logs.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Domain rules</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-09">Link to this stage <span dir="ltr">#09</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-10">
+      <summary><span class="index">10</span><span class="stage-name">Testing and Quality Assurance</span>
+        <span class="badges"><span class="badge planned">Planned</span><span class="badge applied">Applied</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Testing and Quality Assurance</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Build repeatable regression tests for domain rules, validation and access control.</dd></div><div><dt>Practical target</dt><dd>At least 20 independent tests for successful requests, invalid inputs and forbidden access in the planned API.</dd></div><div><dt>Pass criterion</dt><dd>Run everything with one command against isolated test data. Intentionally break a rule and see the relevant test fail.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Python unit tests</span><span class="badges"><span class="badge applied">Applied</span></span></li><li><span>API and permission tests</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          <h4>Work samples</h4><ul class="proof-list">
+          <li><p>The 23 Python unit tests cover operations, reports and storage. API behavior and permissions are still goals.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/tree/7977d832488d740789d6ee18ca0b60e4ab3c835e/expense_tracker_v2/tests">V2 tests <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/en/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-10">Link to this stage <span dir="ltr">#10</span></a>
+        </div>
+      </div>
+    </details>
+    <p class="checkpoint"><span>Checkpoint 03</span><span>A secure, tested API</span></p>
+  </li><li>
+    <details class="stage" id="stage-11">
+      <summary><span class="index">11</span><span class="stage-name">Docker, Compose and Environment Configuration</span>
+        <span class="badges"><span class="badge planned">Planned</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Docker, Compose and Environment Configuration</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Start the app and database in a fresh environment with reproducible settings.</dd></div><div><dt>Practical target</dt><dd>Docker and Compose files for the web app and PostgreSQL, a persistent volume, health checks and a settings example with no secrets.</dd></div><div><dt>Pass criterion</dt><dd>Set it up from the README in a clean environment and verify that the data survives a restart.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Docker Compose</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-11">Link to this stage <span dir="ltr">#11</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-12">
+      <summary><span class="index">12</span><span class="stage-name">Linux, Deployment and HTTPS</span>
+        <span class="badges"><span class="badge planned">Planned</span><span class="badge applied">Applied</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Linux, Deployment and HTTPS</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Operate a Python service securely, monitor it and recover from a failure.</dd></div><div><dt>Practical target</dt><dd>An API served over HTTPS with accessible documentation and a backup and recovery guide.</dd></div><div><dt>Pass criterion</dt><dd>Serve it with debugging off and no development server. Inspect logs, restart the service and restore a backup in a test environment.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Static hosting and HTTPS</span><span class="badges"><span class="badge applied">Applied</span></span></li><li><span>Linux service operations</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          <h4>Work samples</h4><ul class="proof-list">
+          <li><p>I published this static site on Cloudflare Pages. HTTP requests to both homepages redirect to HTTPS.</p><a tabindex="0" href="/en/">My portfolio <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              </li></ul>
+          <a tabindex="0" class="permalink" href="#stage-12">Link to this stage <span dir="ltr">#12</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-13">
+      <summary><span class="index">13</span><span class="stage-name">CI and Release Preparation</span>
+        <span class="badges"><span class="badge planned">Planned</span><span class="badge applied">Applied</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">CI and Release Preparation</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Catch a faulty change before release and make setup reproducible.</dd></div><div><dt>Practical target</dt><dd>A repository with CI checks and tests, a setup guide, an ERD, request examples and release notes.</dd></div><div><dt>Pass criterion</dt><dd>Someone else can run and test the API from the written instructions, and CI rejects a faulty change.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>GitHub Actions</span><span class="badges"><span class="badge applied">Applied</span></span></li><li><span>Release and documentation</span><span class="badges"><span class="badge applied">Applied</span></span></li></ul>
+          <h4>Work samples</h4><ul class="proof-list">
+          <li><p>The recorded workflow passed on Windows and Ubuntu with Python 3.10 and 3.14.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/actions/runs/49097686661">Recorded CI run <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/en/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li><li><p>I published both implementations with setup instructions in one tagged release.</p><a tabindex="0" href="https://github.com/arianosrati/expense-tracker/releases/tag/v1.0.0">Tagged release <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a tabindex="0" href="/en/projects/expense-tracker/#version-v2"><bdi dir="ltr">Expense Tracker · V2</bdi> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a></li></ul>
+          <a tabindex="0" class="permalink" href="#stage-13">Link to this stage <span dir="ltr">#13</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-14">
+      <summary><span class="index">14</span><span class="stage-name">A Second Independent Project</span>
+        <span class="badges"><span class="badge planned">Planned</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">A Second Independent Project</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Apply what I’ve learned to a different problem, such as preventing double bookings.</dd></div><div><dt>Practical target</dt><dd>A separate, small project with a real business rule, failure tests and documented setup.</dd></div><div><dt>Pass criterion</dt><dd>Implement a new feature from documentation and explain my technical decisions and failure handling.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Independent design</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-14">Link to this stage <span dir="ltr">#14</span></a>
+        </div>
+      </div>
+    </details>
+    
+  </li><li>
+    <details class="stage" id="stage-15">
+      <summary><span class="index">15</span><span class="stage-name">Career Preparation and Skill Consolidation</span>
+        <span class="badges"><span class="badge planned">Planned</span></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="stage-body">
+        <h3 class="sr">Career Preparation and Skill Consolidation</h3>
+        <dl class="goal"><div><dt>Goal</dt><dd>Explain the design, failures and limitations of my work with concrete examples.</dd></div><div><dt>Practical target</dt><dd>Two distinct projects, a concise résumé, technical decision notes, timed Python and SQL exercises and, where possible, a hosted example.</dd></div><div><dt>Pass criterion</dt><dd>Build an endpoint from a requirement with the necessary model and permissions. Test success, invalid input and denied access, update the README and explain the code independently.</dd></div></dl>
+        <div>
+          <ul class="skill-status"><li><span>Practical assessment</span><span class="badges"><span class="badge planned">Planned</span></span></li></ul>
+          
+          <a tabindex="0" class="permalink" href="#stage-15">Link to this stage <span dir="ltr">#15</span></a>
+        </div>
+      </div>
+    </details>
+    <p class="checkpoint"><span>Checkpoint 04</span><span>Deployment, two projects and a practical assessment</span></p>
+  </li></ol>
+  </section>
+  <section class="section compact split next-steps">
+    <div><h2>A project I’m planning</h2>
+      <p>I plan to build a project and task management API. Only the owner should be able to change memberships. A task should be assigned to a member of its project.</p>
+    </div>
+    <div><h2>Beyond the core plan</h2>
+      <p>Once I can build and deploy independently with Django and DRF, I may explore FastAPI, Pydantic, SQLAlchemy and Alembic if a project calls for them.</p>
+      <a tabindex="0" class="line-link" href="/en/projects/">Projects <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.7"/></svg></a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="wrap footer">
+  <a tabindex="0" class="brand" dir="ltr" href="/en/" aria-label="AriaLayer"><img width="28" height="28" src="/assets/arialayer-mark.svg" alt="">ARIALAYER</a>
+  <nav class="foot-nav" aria-label="Homepage sections"><a tabindex="0" href="/en/#about">About</a><a tabindex="0" href="/en/#skills">Skills</a><a tabindex="0" href="/en/#contact">Contact</a></nav>
+  <a tabindex="0" class="up" href="#top">Back to top <svg class="icon i-up" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a>
+</footer>
+
+</body>
+</html>
